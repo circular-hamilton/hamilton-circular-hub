@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hamilton Circular Economy Map</title>
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <style>
+    :root {
+      --bg: #f8faf9;
+      --surface: #ffffff;
+      --border: #dfe5e1;
+      --text: #1c2822;
+      --muted: #5a6b62;
+      --primary: #235d3a;
+      --primary-hover: #1a472c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 1000;
+    }
+    .brand h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    input[type="search"], select {
+      padding: 7px 11px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.85rem;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+    input[type="search"]:focus, select:focus {
+      border-color: var(--primary);
+    }
+    button.reset-btn {
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #f1f5f3;
+      color: var(--text);
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    button.reset-btn:hover {
+      background: #e3ece7;
+    }
+    .main-container {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+    .sidebar {
+      width: 360px;
+      max-width: 100%;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .stats-bar {
+      padding: 9px 14px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: #f3f7f4;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .asset-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .asset-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 12px;
+      background: #fff;
+      cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .asset-card:hover, .asset-card.active {
+      border-color: var(--primary);
+      box-shadow: 0 2px 8px rgba(35, 93, 58, 0.12);
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 6px;
+    }
+    .badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      color: #fff;
+    }
+    .hub-tag {
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #eef2f0;
+      color: #3c4d44;
+    }
+    .asset-card h3 {
+      font-size: 0.92rem;
+      margin-bottom: 3px;
+      color: var(--text);
+    }
+    .asset-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .asset-notes {
+      font-size: 0.8rem;
+      line-height: 1.38;
+      color: #334139;
+    }
+    #map {
+      flex: 1;
+      height: 100%;
+      width: 100%;
+    }
+    .legend {
+      background: rgba(255,255,255,0.95);
+      padding: 10px 12px;
+      border-radius: 8px;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.18);
+      font-size: 0.76rem;
+      line-height: 1.5;
+    }
+    .legend-title {
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .legend-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .popup-content h4 {
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+      color: var(--primary);
+    }
+    .popup-content p {
+      font-size: 0.8rem;
+      margin: 4px 0;
+      line-height: 1.35;
+    }
+    .popup-btn {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 5px 10px;
+      background: var(--primary);
+      color: #fff !important;
+      text-decoration: none;
+      border-radius: 5px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .popup-btn:hover {
+      background: var(--primary-hover);
+    }
+    @media (max-width: 768px) {
+      .main-container {
+        flex-direction: column-reverse;
+      }
+      .sidebar {
+        width: 100%;
+        height: 45%;
+        border-right: none;
+        border-top: 1px solid var(--border);
+      }
+      #map {
+        height: 55%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>Hamilton Circular Economy Map</h1>
+    <p>Explore repair hubs, tool libraries, zero-waste refilleries, food rescue &amp; reuse sites</p>
+  </div>
+  <div class="controls">
+    <input type="search" id="searchInput" placeholder="Search name, item, or street..." aria-label="Search assets" />
+    <select id="hubFilter" aria-label="Filter by Neighborhood Hub">
+      <option value="ALL">All Neighborhood Hubs</option>
+    </select>
+    <select id="catFilter" aria-label="Filter by Category">
+      <option value="ALL">All Categories</option>
+    </select>
+    <button class="reset-btn" id="resetBtn">Reset</button>
+  </div>
+</header>
+
+<div class="main-container">
+  <aside class="sidebar">
+    <div class="stats-bar">
+      <span id="resultCount">Showing 31 assets</span>
+      <span>Hamilton, ON</span>
+    </div>
+    <div class="asset-list" id="assetList"></div>
+  </aside>
+  <div id="map"></div>
+</div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+  const ASSETS = [
+  {
+    "id": 1,
+    "name": "McQuesten Urban Farm",
+    "hub": "East Hamilton",
+    "category": "Food Waste & Sharing",
+    "type": "Urban Farm",
+    "address": "785 Britannia Ave",
+    "notes": "Indigenous-led agriculture, fresh produce access",
+    "url": "https://www.mcquestenurbanfarm.ca/",
+    "lat": 43.2449,
+    "lng": -79.7717,
+    "approx": false
+  },
+  {
+    "id": 2,
+    "name": "Dundas Community Garden",
+    "hub": "Dundas & Ancaster",
+    "category": "Food Waste & Sharing",
+    "type": "Municipal Allotment",
+    "address": "70 Olympic Dr (Driver Park)",
+    "notes": "Individual plots, organic practices",
+    "url": "https://www.hamilton.ca/home-neighbourhood/environmental-stewardship/environmental-plans-strategies/hamiltons-climate-9",
+    "lat": 43.2683,
+    "lng": -79.9395,
+    "approx": false
+  },
+  {
+    "id": 3,
+    "name": "North End Harvest Garden",
+    "hub": "Downtown / Central",
+    "category": "Food Waste & Sharing",
+    "type": "Grassroots Plot",
+    "address": "434 Hughson St N",
+    "notes": "Communal harvest, accessible raised beds",
+    "url": "http://hcgn.ca/",
+    "lat": 43.2686,
+    "lng": -79.8634,
+    "approx": false
+  },
+  {
+    "id": 4,
+    "name": "Hamilton Victory Gardens",
+    "hub": "Hamilton Mountain",
+    "category": "Food Waste & Sharing",
+    "type": "Food Security Hub",
+    "address": "Various (e.g., 435 Mohawk Rd W)",
+    "notes": "100% donation-based urban farming",
+    "url": "https://www.cotrhamilton.church/victory-gardens",
+    "lat": 43.2268,
+    "lng": -79.8997,
+    "approx": true
+  },
+  {
+    "id": 5,
+    "name": "Hamilton Tool Library",
+    "hub": "Downtown / Central",
+    "category": "Borrowing & Tool Sharing",
+    "type": "Tool Lending Library",
+    "address": "575 King St E",
+    "notes": "Membership-based tool & equipment lending",
+    "url": "https://hamiltontoollibrary.ca/",
+    "lat": 43.2528,
+    "lng": -79.8473,
+    "approx": false
+  },
+  {
+    "id": 6,
+    "name": "The Tool Shed Westdale",
+    "hub": "West Hamilton",
+    "category": "Borrowing & Tool Sharing",
+    "type": "Neighborhood Hub",
+    "address": "Westdale South",
+    "notes": "Community-managed neighborhood tool pool",
+    "url": "https://hamiltontoollibrary.ca/",
+    "lat": 43.2588,
+    "lng": -79.9035,
+    "approx": true
+  },
+  {
+    "id": 7,
+    "name": "Action 13 (Dundas Repair Caf\u00e9)",
+    "hub": "Dundas & Ancaster",
+    "category": "Repair & Upcycling",
+    "type": "Community Pop-Up / Event",
+    "address": "Dundas Town Hall (60 Main St, Dundas)",
+    "notes": "Volunteer repair workshops for textiles, small appliances, and electronics",
+    "url": "https://www.action13.ca/events/",
+    "lat": 43.2659,
+    "lng": -79.9562,
+    "approx": false
+  },
+  {
+    "id": 8,
+    "name": "HPL Repair Caf\u00e9s",
+    "hub": "Downtown / Central",
+    "category": "Repair & Upcycling",
+    "type": "Library Pop-Up / Event",
+    "address": "Various HPL Branches (Central, Red Hill)",
+    "notes": "Free drop-in community fixing events with volunteer fixers",
+    "url": "https://hpl.libnet.info/event/17543332",
+    "lat": 43.2589,
+    "lng": -79.8726,
+    "approx": true
+  },
+  {
+    "id": 9,
+    "name": "Bike Friendly Hamilton East",
+    "hub": "East Hamilton",
+    "category": "Repair & Upcycling",
+    "type": "Community Bike Hub",
+    "address": "Barton St E area",
+    "notes": "DIY bike repair stands, refurbished bicycle sales",
+    "url": "https://www.greenventure.ca/repaircafes",
+    "lat": 43.2508,
+    "lng": -79.7985,
+    "approx": true
+  },
+  {
+    "id": 10,
+    "name": "Green Venture (EcoHouse)",
+    "hub": "East Hamilton",
+    "category": "Repair & Upcycling",
+    "type": "Environmental Hub",
+    "address": "22 Veevers Dr",
+    "notes": "Home retrofit demos, sustainability workshops, eco-education",
+    "url": "https://www.greenventure.ca/",
+    "lat": 43.2254,
+    "lng": -79.7824,
+    "approx": false
+  },
+  {
+    "id": 11,
+    "name": "A Greener Future",
+    "hub": "Downtown / Central",
+    "category": "Repair & Upcycling",
+    "type": "Community Pop-Up / Event",
+    "address": "Various (Bayfront Park & Shorelines)",
+    "notes": "Pop-up litter cleanups, waste diversion, shoreline restoration",
+    "url": "https://www.agreenerfuture.ca/",
+    "lat": 43.2713,
+    "lng": -79.8725,
+    "approx": true
+  },
+  {
+    "id": 12,
+    "name": "Crown Point East Community Fridge & Pantry",
+    "hub": "East Hamilton",
+    "category": "Food Waste & Sharing",
+    "type": "Community Fridge / Pantry",
+    "address": "204 Ottawa St N (Ottawa Market)",
+    "notes": "Outdoor 24/7 fridge & dry goods pantry maintained by CF HamOnt",
+    "url": "https://211ontario.ca/service/74098030/community-fridges-hamont-crown-point-east-community-fridge/",
+    "lat": 43.2484,
+    "lng": -79.818,
+    "approx": false
+  },
+  {
+    "id": 13,
+    "name": "Locke Street Community Fridge",
+    "hub": "Downtown / Central",
+    "category": "Food Waste & Sharing",
+    "type": "Community Fridge",
+    "address": "115 Stanley Ave (Blessings Church)",
+    "notes": "Outdoor 24/7 low-barrier mutual aid food sharing",
+    "url": "https://movetohamont.com/community-fridges-in-hamont/",
+    "lat": 43.2519,
+    "lng": -79.8856,
+    "approx": false
+  },
+  {
+    "id": 14,
+    "name": "Beasley Community Fridge",
+    "hub": "Downtown / Central",
+    "category": "Food Waste & Sharing",
+    "type": "Community Fridge",
+    "address": "249 John St N",
+    "notes": "24/7 outdoor community fridge in Downtown Beasley",
+    "url": "https://movetohamont.com/community-fridges-in-hamont/",
+    "lat": 43.2618,
+    "lng": -79.8647,
+    "approx": false
+  },
+  {
+    "id": 15,
+    "name": "St. Michael\u2019s Community Fridge & Pantry",
+    "hub": "Hamilton Mountain",
+    "category": "Food Waste & Sharing",
+    "type": "Community Fridge / Pantry",
+    "address": "1188 Fennell Ave E",
+    "notes": "Neighborhood 24/7 food sharing node on the Mountain",
+    "url": "https://211ontario.ca/service/92861326/st-michaels-anglican-church-community-fridge-and-pantry-at-st-michaels/",
+    "lat": 43.2215,
+    "lng": -79.8245,
+    "approx": false
+  },
+  {
+    "id": 16,
+    "name": "Eva Rothwell Centre Community Pantry",
+    "hub": "Downtown / Central",
+    "category": "Food Waste & Sharing",
+    "type": "Walk-in Pantry",
+    "address": "460 Wentworth St N",
+    "notes": "Walk-in food pantry & clothing room serving Lower Hamilton",
+    "url": "https://www.evarothwell.ca/",
+    "lat": 43.2602,
+    "lng": -79.8442,
+    "approx": false
+  },
+  {
+    "id": 17,
+    "name": "Goodwill Fridge King William",
+    "hub": "Downtown / Central",
+    "category": "Food Waste & Sharing",
+    "type": "Community Fridge",
+    "address": "225 King William St, Suite 101",
+    "notes": "Community fridge access in central Hamilton",
+    "url": "https://foodforlife.ca/community-food-programs/",
+    "lat": 43.2555,
+    "lng": -79.8617,
+    "approx": false
+  },
+  {
+    "id": 18,
+    "name": "Hamilton Community Recycling Centre (Kenora)",
+    "hub": "East Hamilton",
+    "category": "Material Recovery",
+    "type": "Municipal Depot",
+    "address": "460 Kenora Ave",
+    "notes": "E-waste drop-off, metal recycling, hazardous waste, reuse shed",
+    "url": "https://www.hamilton.ca/home-neighbourhood/garbage-recycling/waste-recycling-facilities/community-recycling-centres",
+    "lat": 43.2435,
+    "lng": -79.7562,
+    "approx": false
+  },
+  {
+    "id": 19,
+    "name": "Hamilton Community Recycling Centre (Mountain)",
+    "hub": "Hamilton Mountain",
+    "category": "Material Recovery",
+    "type": "Municipal Depot",
+    "address": "37 Kilbride Rd",
+    "notes": "Multi-material drop-off, electronics, and diversion center",
+    "url": "https://www.hamilton.ca/home-neighbourhood/garbage-recycling/waste-recycling-facilities/community-recycling-centres",
+    "lat": 43.1995,
+    "lng": -79.8648,
+    "approx": false
+  },
+  {
+    "id": 20,
+    "name": "Hamilton Community Recycling Centre (Dundas)",
+    "hub": "Dundas & Ancaster",
+    "category": "Material Recovery",
+    "type": "Municipal Depot",
+    "address": "27 Olympic Dr, Dundas",
+    "notes": "Multi-material drop-off, appliances, yard waste, and diversion",
+    "url": "https://www.hamilton.ca/home-neighbourhood/garbage-recycling/waste-recycling-facilities/community-recycling-centres",
+    "lat": 43.2672,
+    "lng": -79.9412,
+    "approx": false
+  },
+  {
+    "id": 21,
+    "name": "The Pale Blue Dot",
+    "hub": "Downtown / Central",
+    "category": "Zero Waste & Bulk",
+    "type": "Refill Station",
+    "address": "240 James St N",
+    "notes": "Zero-waste household, personal care refills, and low-waste goods",
+    "url": "https://www.thepalebluedot.ca/",
+    "lat": 43.2633,
+    "lng": -79.8663,
+    "approx": false
+  },
+  {
+    "id": 22,
+    "name": "Second Harvest (Hamilton Food Rescue Network)",
+    "hub": "Downtown / Central",
+    "category": "Food Waste & Sharing",
+    "type": "Food Rescue Network",
+    "address": "Hamilton, ON",
+    "notes": "Canada's largest food rescue organization connecting surplus commercial food directly to Hamilton community programs.",
+    "url": "https://www.secondharvest.ca",
+    "lat": 43.2557,
+    "lng": -79.8711,
+    "approx": true
+  },
+  {
+    "id": 23,
+    "name": "Hamilton Public Library - Central Branch Repair Caf\u00e9",
+    "hub": "Downtown / Central",
+    "category": "Repair & Upcycling",
+    "type": "Community Pop-Up / Event",
+    "address": "55 York Blvd, Hamilton, ON L8N 4A8",
+    "notes": "Free monthly community event bringing volunteer fixers to repair broken small appliances, clothing, and electronics.",
+    "url": "https://hpl.ca/repair-cafe-volunteer-fixers",
+    "lat": 43.2591,
+    "lng": -79.8724,
+    "approx": false
+  },
+  {
+    "id": 24,
+    "name": "HPL Red Hill Branch Repair Caf\u00e9",
+    "hub": "East Hamilton",
+    "category": "Repair & Upcycling",
+    "type": "Library Pop-Up / Event",
+    "address": "695 Queenston Rd, Hamilton, ON L8G 1A1",
+    "notes": "East Hamilton community repair event offering hands-on fix-it support and mending assistance.",
+    "url": "https://hpl.ca/repair-cafe-volunteer-fixers",
+    "lat": 43.2323,
+    "lng": -79.7768,
+    "approx": false
+  },
+  {
+    "id": 25,
+    "name": "Green Venture EcoHouse Workshops",
+    "hub": "East Hamilton",
+    "category": "Repair & Upcycling",
+    "type": "Environmental Hub",
+    "address": "22 Veevers Dr, Hamilton, ON L8K 4V7",
+    "notes": "Environmental education hub offering climate action workshops, rainwater harvesting demos, and DIY repair events.",
+    "url": "https://www.greenventure.ca/repaircafes",
+    "lat": 43.2256,
+    "lng": -79.782,
+    "approx": false
+  },
+  {
+    "id": 26,
+    "name": "HPL Central Makerspace",
+    "hub": "Downtown / Central",
+    "category": "Borrowing & Tool Sharing",
+    "type": "Public Makerspace / Equipment Sharing",
+    "address": "55 York Blvd, Hamilton, ON L8N 4A8",
+    "notes": "Free public access to sewing machines, sergers, 3D printers, vinyl cutters, soldering equipment, and craft tools.",
+    "url": "https://hpl.ca",
+    "lat": 43.2588,
+    "lng": -79.8721,
+    "approx": false
+  },
+  {
+    "id": 27,
+    "name": "Green Venture Clothing Swaps",
+    "hub": "East Hamilton",
+    "category": "Textile & Goods Upcycling",
+    "type": "Community Pop-Up / Event",
+    "address": "22 Veevers Dr, Hamilton, ON L8K 4V7",
+    "notes": "Seasonal community pop-up clothing swaps diverting wearable textiles from Hamilton landfills.",
+    "url": "https://www.greenventure.ca/clothing_swap",
+    "lat": 43.2252,
+    "lng": -79.7828,
+    "approx": false
+  },
+  {
+    "id": 28,
+    "name": "Community Living Hamilton Drop 'n' Shop",
+    "hub": "Hamilton Mountain",
+    "category": "Textile & Goods Upcycling",
+    "type": "Thrift / Donation Centre",
+    "address": "37 Kilbride Rd, Hamilton, ON L8W 3P2",
+    "notes": "Non-profit thrift store operated by Community Living Hamilton, in partnership with the City of Hamilton.",
+    "url": "https://dropnshop.ca/",
+    "lat": 43.1998,
+    "lng": -79.8643,
+    "approx": false
+  },
+  {
+    "id": 29,
+    "name": "City of Hamilton Reuse Shed - Kenora",
+    "hub": "East Hamilton",
+    "category": "Borrowing & Tool Sharing",
+    "type": "Municipal Reuse Shed",
+    "address": "460 Kenora Ave, Hamilton, ON L8E 2W2",
+    "notes": "Reuse sheds for Household Hazardous Waste (HHW) materials. Free paint/varnish/stain reuse up to 4 items/day.",
+    "url": "https://www.hamilton.ca/home-neighbourhood/garbage-recycling/waste-recycling-facilities/community-recycling-centres",
+    "lat": 43.2438,
+    "lng": -79.7557,
+    "approx": false
+  },
+  {
+    "id": 30,
+    "name": "City of Hamilton Reuse Shed - Dundas",
+    "hub": "Dundas & Ancaster",
+    "category": "Borrowing & Tool Sharing",
+    "type": "Municipal Reuse Shed",
+    "address": "27 Olympic Dr, Dundas, ON",
+    "notes": "Reuse sheds for Household Hazardous Waste (HHW) materials. Free paint/varnish/stain reuse up to 4 items/day.",
+    "url": "https://www.hamilton.ca/home-neighbourhood/garbage-recycling/waste-recycling-facilities/community-recycling-centres",
+    "lat": 43.2675,
+    "lng": -79.9407,
+    "approx": false
+  },
+  {
+    "id": 31,
+    "name": "City of Hamilton Reuse Shed - Mountain",
+    "hub": "Hamilton Mountain",
+    "category": "Borrowing & Tool Sharing",
+    "type": "Municipal Reuse Shed",
+    "address": "37 Kilbride Rd, Hamilton, ON L8W 3P2",
+    "notes": "Reuse sheds for Household Hazardous Waste (HHW) materials. Free paint/varnish/stain reuse up to 4 items/day.",
+    "url": "https://www.hamilton.ca/home-neighbourhood/garbage-recycling/waste-recycling-facilities/community-recycling-centres",
+    "lat": 43.1992,
+    "lng": -79.8653,
+    "approx": false
+  }
+];
+
+  const CATEGORY_COLORS = {
+    "Food Waste & Sharing": "#2e7d32",
+    "Borrowing & Tool Sharing": "#1565c0",
+    "Repair & Upcycling": "#d84315",
+    "Textile & Goods Upcycling": "#6a1b9a",
+    "Material Recovery": "#455a64",
+    "Zero Waste & Bulk": "#00838f"
+  };
+
+  // Initialize Map centered on Hamilton, ON
+  const map = L.map('map').setView([43.245, -79.855], 12);
+
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/">CARTO</a>',
+    subdomains: 'abcd',
+    maxZoom: 19
+  }).addTo(map);
+
+  // Add Legend
+  const legend = L.control({ position: 'bottomright' });
+  legend.onAdd = function () {
+    const div = L.DomUtil.create('div', 'legend');
+    div.innerHTML = '<div class="legend-title">Citizen-Intent Categories</div>';
+    for (const [cat, color] of Object.entries(CATEGORY_COLORS)) {
+      div.innerHTML += `<div class="legend-item"><span class="legend-dot" style="background:${color}"></span><span>${cat}</span></div>`;
+    }
+    return div;
+  };
+  legend.addTo(map);
+
+  // Populate Filter Dropdowns
+  const hubFilter = document.getElementById('hubFilter');
+  const catFilter = document.getElementById('catFilter');
+  const searchInput = document.getElementById('searchInput');
+  const resetBtn = document.getElementById('resetBtn');
+  const assetList = document.getElementById('assetList');
+  const resultCount = document.getElementById('resultCount');
+
+  const hubs = [...new Set(ASSETS.map(a => a.hub))].sort();
+  hubs.forEach(h => {
+    const opt = document.createElement('option');
+    opt.value = h;
+    opt.textContent = h;
+    hubFilter.appendChild(opt);
+  });
+
+  const categories = [...new Set(ASSETS.map(a => a.category))].sort();
+  categories.forEach(c => {
+    const opt = document.createElement('option');
+    opt.value = c;
+    opt.textContent = c;
+    catFilter.appendChild(opt);
+  });
+
+  let markerLayer = L.layerGroup().addTo(map);
+  let markersById = {};
+
+  function createPinIcon(color) {
+    return L.divIcon({
+      className: 'custom-pin',
+      html: `<div style="
+        background-color: ${color};
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        border: 2.5px solid #ffffff;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.45);
+      "></div>`,
+      iconSize: [16, 16],
+      iconAnchor: [8, 8],
+      popupAnchor: [0, -8]
+    });
+  }
+
+  function renderAssets() {
+    const q = searchInput.value.trim().toLowerCase();
+    const selectedHub = hubFilter.value;
+    const selectedCat = catFilter.value;
+
+    const filtered = ASSETS.filter(item => {
+      const matchHub = selectedHub === 'ALL' || item.hub === selectedHub;
+      const matchCat = selectedCat === 'ALL' || item.category === selectedCat;
+      const matchSearch = !q ||
+        item.name.toLowerCase().includes(q) ||
+        item.type.toLowerCase().includes(q) ||
+        item.address.toLowerCase().includes(q) ||
+        item.notes.toLowerCase().includes(q) ||
+        item.category.toLowerCase().includes(q);
+      return matchHub && matchCat && matchSearch;
+    });
+
+    resultCount.textContent = `Showing ${filtered.length} of ${ASSETS.length} assets`;
+    markerLayer.clearLayers();
+    markersById = {};
+    assetList.innerHTML = '';
+
+    filtered.forEach(item => {
+      const color = CATEGORY_COLORS[item.category] || '#235d3a';
+      const approxTag = item.approx ? ' <em>(Approximate/Multi-site)</em>' : '';
+
+      const popupHtml = `
+        <div class="popup-content">
+          <span class="badge" style="background:${color}; display:inline-block; margin-bottom:5px;">${item.category}</span>
+          <h4>${item.name}</h4>
+          <p><strong>Type:</strong> ${item.type} &bull; <strong>Hub:</strong> ${item.hub}</p>
+          <p><strong>Location:</strong> ${item.address}${approxTag}</p>
+          <p>${item.notes}</p>
+          <a class="popup-btn" href="${item.url}" target="_blank" rel="noopener noreferrer">Visit Website &rarr;</a>
+        </div>
+      `;
+
+      const marker = L.marker([item.lat, item.lng], { icon: createPinIcon(color) })
+        .bindPopup(popupHtml, { maxWidth: 290 });
+      marker.addTo(markerLayer);
+      markersById[item.id] = marker;
+
+      const card = document.createElement('div');
+      card.className = 'asset-card';
+      card.innerHTML = `
+        <div class="badge-row">
+          <span class="badge" style="background:${color}">${item.category}</span>
+          <span class="hub-tag">${item.hub}</span>
+        </div>
+        <h3>${item.name}</h3>
+        <div class="asset-meta">${item.type} &bull; ${item.address}</div>
+        <div class="asset-notes">${item.notes}</div>
+      `;
+
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.asset-card').forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+        map.setView([item.lat, item.lng], 15, { animate: true });
+        marker.openPopup();
+      });
+
+      assetList.appendChild(card);
+    });
+  }
+
+  searchInput.addEventListener('input', renderAssets);
+  hubFilter.addEventListener('change', renderAssets);
+  catFilter.addEventListener('change', renderAssets);
+  resetBtn.addEventListener('click', () => {
+    searchInput.value = '';
+    hubFilter.value = 'ALL';
+    catFilter.value = 'ALL';
+    renderAssets();
+    map.setView([43.245, -79.855], 12);
+  });
+
+  renderAssets();
+</script>
+</body>
+</html>
