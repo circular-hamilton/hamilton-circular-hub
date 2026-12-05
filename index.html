@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hamilton Circular Living Hub</title>
+  <meta name="description" content="Hamilton's neighbourhood guide to sorting, repair, borrowing, refill and food rescue, with a map of local circular economy spots." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♻️</text></svg>" />
   <style>
     :root {
       --bg: #f7f9f7;
@@ -177,6 +179,24 @@
       align-items: center;
       justify-content: space-between;
     }
+    /* Keep section headings visible below the sticky header when jumping from the nav */
+    html { scroll-behavior: smooth; }
+    section, main { scroll-margin-top: 72px; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    /* Visible focus for keyboard users */
+    a:focus-visible, iframe:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; border-radius: 4px; }
+    .game-frame {
+      width: 100%;
+      height: 720px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      display: block;
+    }
+    @media (max-width: 640px) {
+      section, main { scroll-margin-top: 110px; }
+      .map-frame { height: 560px; }
+    }
     footer {
       max-width: 1120px;
       margin: 24px auto 40px;
@@ -192,6 +212,7 @@
       <a class="brand" href="#top">Hamilton Circular Hub</a>
       <nav>
         <a href="#everyday">Everyday Sorting</a>
+        <a href="#sorting-game">Sorting Game</a>
         <a href="#map-section">Circular Map</a>
         <a href="#volunteer">Volunteer</a>
         <a href="#submit">Add a Resource</a>
@@ -241,6 +262,23 @@
       </div>
     </section>
 
+    <section id="sorting-game">
+      <div class="section-head">
+        <h2>Curbside Sorting Game</h2>
+        <p>
+          Not sure what goes where? Race the clock to sort everyday items into Hamilton's blue boxes,
+          green bin, garbage, and e-waste. Wrong answers come with a quick tip at the end.
+        </p>
+      </div>
+      <iframe
+        class="game-frame"
+        id="gameFrame"
+        src="sorting-game.html"
+        title="Curbside Sorting Game"
+        loading="lazy"
+      ></iframe>
+    </section>
+
     <section id="map-section">
       <div class="section-head">
         <h2>Hamilton Circular Economy Map</h2>
@@ -286,7 +324,7 @@
             Help keep Hamilton's map growing by submitting local repair hubs, refill spots, gardens, or sharing groups.
           </p>
         </div>
-        <a class="btn btn-primary" href="#top">Submission Form Coming Soon</a>
+        <span class="btn btn-primary" aria-disabled="true" style="cursor:default;">Submission Form Coming Soon</span>
       </div>
     </section>
   </main>
@@ -294,5 +332,15 @@
   <footer>
     Hamilton Circular Living Hub • Built for community reuse, repair, and waste reduction.
   </footer>
+
+  <script>
+    // Resize the game iframe to fit its content, so it never shows an inner scrollbar
+    window.addEventListener('message', (e) => {
+      const d = e.data;
+      if (!d || d.type !== 'hch-sorting-game-height') return;
+      const frame = document.getElementById('gameFrame');
+      if (frame && e.source === frame.contentWindow) frame.style.height = Math.ceil(d.height) + 2 + 'px';
+    });
+  </script>
 </body>
 </html>

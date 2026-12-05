@@ -116,9 +116,10 @@
       cursor: pointer;
       transition: border-color 0.15s, box-shadow 0.15s;
     }
-    .asset-card:hover, .asset-card.active {
+    .asset-card:hover, .asset-card.active, .asset-card:focus-visible {
       border-color: var(--primary);
       box-shadow: 0 2px 8px rgba(35, 93, 58, 0.12);
+      outline: none;
     }
     .badge-row {
       display: flex;
@@ -675,7 +676,10 @@
   };
 
   // Initialize Map centered on Hamilton, ON
-  const map = L.map('map').setView([43.245, -79.855], 12);
+  const map = L.map('map', { scrollWheelZoom: false }).setView([43.245, -79.855], 12);
+  // The map sits inside the hub page, so only zoom on scroll after someone clicks into it
+  map.on('click focus', () => map.scrollWheelZoom.enable());
+  map.on('mouseout blur', () => map.scrollWheelZoom.disable());
 
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
   maxZoom: 19,
@@ -782,6 +786,8 @@
 
       const card = document.createElement('div');
       card.className = 'asset-card';
+      card.tabIndex = 0;
+      card.setAttribute('role', 'button');
       card.innerHTML = `
         <div class="badge-row">
           <span class="badge" style="background:${color}">${item.category}</span>
@@ -797,6 +803,9 @@
         card.classList.add('active');
         map.setView([item.lat, item.lng], 15, { animate: true });
         marker.openPopup();
+      });
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); }
       });
 
       assetList.appendChild(card);
