@@ -1,0 +1,271 @@
+/* Bold theme (preview): heavier headlines, pill navigation and a waterfall photo hero on Home.
+   Uses the site's own colours from styles.css. Loaded AFTER styles.css.
+   Delete its <link> line from a page to go back to the current look. */
+
+/* Heavy headlines */
+h1, h2, .page-head h1, .section-head h2 {
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.page-head h1 { font-size: clamp(2.2rem, 1rem + 3.2vw, 4.4rem); line-height: 1.04; }
+.section-head h2 { font-size: clamp(1.7rem, 1.1rem + 1.6vw, 2.8rem); line-height: 1.08; }
+.section-head h2::after,
+.page-head h1::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--accent);
+  margin: 0.7rem 0 0.3rem;
+}
+
+/* Header: logo on the left, pill buttons on the right */
+.nav-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 2rem;
+  padding: 0.9rem var(--gutter);
+}
+header { border-bottom: 1px solid var(--border); }
+.brand { margin-bottom: 0; }
+.tabs-wrap, .nav-wrap > .tabs { flex: 1 1 0; min-width: 0; margin-bottom: 0; }
+.tabs { gap: 0.5rem; padding: 4px 2px; margin-bottom: 0; }
+.tabs > .tab:first-child { margin-left: auto; }
+.tab {
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--soft);
+  color: var(--green);
+  padding: 0.5rem 1.1rem;
+}
+.tab:hover { border-color: var(--green); }
+.tab[aria-current="page"] {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+.btn { border-radius: 999px; padding-left: 1.4rem; padding-right: 1.4rem; }
+
+/* Grouped tabs with a dropdown (Sorting, Community). The row wraps instead of scrolling,
+   so the dropdowns are never cut off. */
+.tabs { overflow: visible; flex-wrap: wrap; }
+.tabs-wrap::before, .tabs-wrap::after, .tabs-wrap .tabs-more { display: none !important; }
+.nav-group { position: relative; flex: 0 0 auto; }
+.tab-toggle {
+  font: inherit;
+  font-size: 0.98rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.tab-caret {
+  width: 0.95rem;
+  height: 0.95rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.15s;
+}
+.tab-toggle[aria-expanded="true"] .tab-caret { transform: rotate(180deg); }
+.tab-toggle[aria-expanded="true"] { border-color: var(--green); }
+/* The group button turns green when you're on one of its pages */
+.nav-group:has([aria-current="page"]) > .tab-toggle {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+.nav-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 60;
+  display: grid;
+  gap: 2px;
+  min-width: 220px;
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 12px 28px rgba(26, 38, 32, 0.16);
+}
+.nav-menu[hidden] { display: none; }
+.nav-menu a {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0.5rem 0.8rem;
+  border-radius: 10px;
+  color: var(--green);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav-menu a:hover, .nav-menu a:focus-visible { background: var(--soft); }
+.nav-menu a[aria-current="page"] { background: var(--soft); font-weight: 700; }
+.nav-menu .tab-icon { display: inline-block; }
+@media (max-width: 600px) {
+  .tabs { gap: 0.4rem; }
+  .tab { padding: 0.45rem 0.9rem; }
+}
+@media (max-width: 1100px) {
+  .tabs-wrap, .nav-wrap > .tabs { flex-basis: 100%; }
+  .tabs > .tab:first-child { margin-left: 0; }
+}
+
+/* ---------- Home: hero with the Tiffany Falls photo ---------- */
+/* Stacking, back to front:
+   1 green background (.hero)  2 photo  3 horizontal gradient  4 outer layer  5 middle layer
+   6 inner layer  7 text, search and links (.hero-inner)  8 photo credit.
+   Items 2 to 6 sit in .hero-media and never catch clicks or taps.
+   Every adjustable value is a variable here, so the look can be tuned without touching the rules below.
+   The green is the site's --green-dark (#184329), effectively the same as #19432c. */
+.hero {
+  /* Hero height */
+  --hero-h: clamp(460px, 66vh, 720px);
+  /* Photo width = hero height x --photo-ratio, kept between --photo-min and --photo-max.
+     A smaller ratio shows more of the tall photo (more zoomed out) but makes the green wider. */
+  --photo-ratio: 1.25;
+  --photo-min: 45vw;
+  --photo-max: 58vw;
+  --photo-w: clamp(var(--photo-min), calc(var(--hero-h) * var(--photo-ratio)), var(--photo-max));
+  --photo-position: center 58%;
+  /* --edge is the photo's left edge. The gradient and the layers are placed relative to it,
+     so they always meet the photo with no gap. */
+  --edge: calc(100% - var(--photo-w));
+  /* Gradient: solid green up to the photo's edge, then fading into the photo */
+  --fade-solid: var(--edge);
+  --fade-mid: calc(var(--edge) + 5%);
+  --fade-end: calc(var(--edge) + 12%);
+  /* Layers: where the top edge ends, where the point sits (at half height), where the bottom edge ends */
+  --l1-top: calc(var(--edge) - 3%); --l1-tip: calc(var(--edge) + 6%);  --l1-bottom: calc(var(--edge) - 1%); --l1-opacity: 0.95;
+  --l2-top: calc(var(--edge) + 2%); --l2-tip: calc(var(--edge) + 11%); --l2-bottom: calc(var(--edge) + 4%); --l2-opacity: 0.45;
+  --l3-top: calc(var(--edge) + 7%); --l3-tip: calc(var(--edge) + 16%); --l3-bottom: calc(var(--edge) + 9%); --l3-opacity: 0.2;
+  /* Width of the text column: stops short of the first layer */
+  --content-width: calc(var(--edge) - 7%);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: var(--hero-h);
+  background: var(--green-dark);
+  color: #fff;
+}
+.hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.hero-media > * { position: absolute; pointer-events: none; }
+.hero-media .photo-main {
+  top: 0;
+  right: 0;
+  width: var(--photo-w);
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--photo-position);
+  display: block;
+}
+.hero-fade {
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    var(--green-dark) 0%,
+    var(--green-dark) var(--fade-solid),
+    rgba(24, 67, 41, 0.65) var(--fade-mid),
+    rgba(24, 67, 41, 0) var(--fade-end)
+  );
+}
+.hero-layer { inset: 0; background: var(--green-dark); }
+.layer-3 {
+  opacity: var(--l3-opacity);
+  clip-path: polygon(0 0, var(--l3-top) 0, var(--l3-tip) 50%, var(--l3-bottom) 100%, 0 100%);
+}
+.layer-2 {
+  opacity: var(--l2-opacity);
+  clip-path: polygon(0 0, var(--l2-top) 0, var(--l2-tip) 50%, var(--l2-bottom) 100%, 0 100%);
+}
+.layer-1 {
+  opacity: var(--l1-opacity);
+  clip-path: polygon(0 0, var(--l1-top) 0, var(--l1-tip) 50%, var(--l1-bottom) 100%, 0 100%);
+}
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  width: var(--content-width);
+  padding: clamp(32px, 3.5vw, 56px) 0 clamp(32px, 3.5vw, 56px) var(--gutter);
+}
+.hero h1 {
+  color: #fff;
+  font-size: clamp(2.2rem, 0.4rem + 3.3vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+.hero-rule {
+  width: clamp(110px, 22vw, 320px);
+  height: 6px;
+  border-radius: 3px;
+  background: var(--accent);
+  margin: clamp(20px, 2.4vw, 36px) 0;
+}
+.hero p {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: clamp(1.05rem, 0.9rem + 0.45vw, 1.4rem);
+  max-width: 46ch;
+  margin-bottom: 1rem;
+}
+.hero p strong { color: #fff; }
+.hero .quick-search { margin-top: clamp(18px, 2vw, 28px); }
+.hero .quick-search input[type="search"] { border: 0; min-height: 52px; }
+.hero .btn-primary { background: var(--accent); color: var(--text); font-weight: 700; }
+.hero .btn-primary:hover { background: #c2661a; }
+.hero .hero-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; margin-top: 1rem; font-weight: 600; }
+.hero .hero-links a { color: #fff; text-underline-offset: 3px; }
+.hero a:focus-visible, .hero button:focus-visible, .hero input:focus-visible { outline-color: var(--accent); }
+.hero .hero-credit {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 12px;
+  z-index: 2;
+  margin: 0;
+  max-width: none;
+  font-size: 0.78rem;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+}
+
+.home-sections { padding: clamp(48px, 6vw, 96px) var(--gutter) 0; }
+.home-sections section { margin-bottom: clamp(44px, 5vw, 80px); }
+.home-sections section:last-child { margin-bottom: 0; }
+
+/* Tablets and small laptops: a narrower photo leaves room for the text (the layers follow the photo's edge) */
+@media (max-width: 1200px) {
+  .hero {
+    --photo-min: 40vw;
+    --photo-max: 50vw;
+    --photo-position: 55% 60%;
+  }
+  .hero p { max-width: 40ch; }
+}
+/* Phones: text and search on top, photo below. The gradient runs downward
+   and the three layers point down into the photo instead of sideways. */
+@media (max-width: 860px) {
+  .hero { flex-direction: column; align-items: stretch; min-height: 0; }
+  .hero-inner { width: auto; padding: 40px var(--gutter) 28px; }
+  .hero-media { position: relative; inset: auto; order: 1; height: clamp(320px, 95vw, 560px); }
+  .hero-media .photo-main { left: 0; width: 100%; object-position: 50% 62%; }
+  .hero-fade {
+    background: linear-gradient(180deg, var(--green-dark) 0%, rgba(24, 67, 41, 0.65) 10%, rgba(24, 67, 41, 0) 34%);
+  }
+  .layer-1 { clip-path: polygon(0 0, 100% 0, 100% 4%, 50% 10%, 0 5%); }
+  .layer-2 { clip-path: polygon(0 0, 100% 0, 100% 9%, 50% 17%, 0 10%); }
+  .layer-3 { clip-path: polygon(0 0, 100% 0, 100% 14%, 50% 24%, 0 15%); }
+}
