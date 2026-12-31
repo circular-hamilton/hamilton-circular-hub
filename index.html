@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hamilton Circular Living Hub</title>
-  <meta name="description" content="Hamilton's neighbourhood guide to sorting, repair, borrowing, refill and food rescue, with a map of local circular economy spots." />
+  <title>Hamilton Circular Hub | Local ways to reuse, repair and share</title>
+  <meta name="description" content="A practical Hamilton, Ontario guide to local repair, reuse, borrowing, refill, second-hand shopping, food sharing and waste sorting." />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-title" content="Circular Hub" />
   <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="theme-bold.css?v=5" />
+  <link rel="stylesheet" href="home.css" />
   <script src="site.js?v=2" defer></script>
 </head>
 <body>
@@ -19,145 +19,102 @@
       <a class="brand" href="index.html" aria-label="Hamilton Circular Hub, home">
         <span class="brand-word">Hamilton <img class="logo-c" src="logo-c.svg" alt="" width="48" height="48" />ircular Hub</span>
       </a>
-      <nav class="tabs" aria-label="Site sections">
-        <a class="tab" href="index.html" aria-current="page"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg>Home</a>
+      <nav class="tabs" aria-label="Main navigation">
+        <a class="tab" href="index.html" aria-current="page">Home</a>
+        <a class="tab" href="map.html">Explore</a>
         <div class="nav-group">
-          <button class="tab tab-toggle" type="button" aria-expanded="false" aria-controls="menu-sorting"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 0 1-14.6 5.9M3.5 12A8.5 8.5 0 0 1 18.1 6.1"/><path d="M18.5 2.5v4h-4M5.5 21.5v-4h4"/></svg>Sorting<svg class="tab-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <button class="tab tab-toggle" type="button" aria-expanded="false" aria-controls="menu-sorting">Sorting Guide <span class="tab-caret" aria-hidden="true">⌄</span></button>
           <div class="nav-menu" id="menu-sorting" hidden>
-            <a href="guide.html"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 0 1-14.6 5.9M3.5 12A8.5 8.5 0 0 1 18.1 6.1"/><path d="M18.5 2.5v4h-4M5.5 21.5v-4h4"/></svg>Sorting Guide</a>
-            <a href="game.html"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg>Sorting Game</a>
-            <a href="print.html"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>Fridge Sheet</a>
+            <a href="guide.html">What goes where?</a>
+            <a href="game.html">Sorting Game</a>
+            <a href="print.html">Printable Fridge Sheet</a>
           </div>
         </div>
-        <a class="tab" href="map.html"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Circular Map</a>
-        <div class="nav-group">
-          <button class="tab tab-toggle" type="button" aria-expanded="false" aria-controls="menu-community"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.1A5 5 0 0 1 21 19"/></svg>Community<svg class="tab-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-          <div class="nav-menu" id="menu-community" hidden>
-            <a href="community.html"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>Community Q&amp;A</a>
-            <a href="volunteer.html"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.1A5 5 0 0 1 21 19"/></svg>Volunteer</a>
-          </div>
-        </div>
-        <a class="tab" href="add-resource.html"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Add a Resource</a>
+        <a class="tab" href="volunteer.html">Get Involved</a>
       </nav>
     </div>
   </header>
 
   <main id="content">
-    <section class="hero">
-      <div class="hero-media">
-        <img class="photo-main" src="images/tiffany-falls.jpg" alt="Tiffany Falls in Hamilton in autumn, water cascading down layered rock below bright orange maple trees" width="1325" height="2000" />
-        <span class="hero-fade" aria-hidden="true"></span>
-        <span class="hero-layer layer-3" aria-hidden="true"></span>
-        <span class="hero-layer layer-2" aria-hidden="true"></span>
-        <span class="hero-layer layer-1" aria-hidden="true"></span>
-      </div>
-      <div class="hero-inner">
-        <h1>Keep Good Things Going in Hamilton, ON</h1>
-        <div class="hero-rule" aria-hidden="true"></div>
-        <p>
-          Your neighbourhood guide to sorting your bins, borrowing tools, repairing broken gear,
-          refilling household staples and sharing with neighbours.
-        </p>
-        <p>Hamilton is the city of waterfalls. Let's keep everything else flowing too. <strong>It starts on your street.</strong></p>
-        <form class="quick-search" action="guide.html" method="get" role="search">
-          <input type="search" name="q" aria-label="Search for an item" placeholder="What goes where? Try pizza box or batteries" required />
-          <button class="btn btn-primary" type="submit">Search</button>
-        </form>
-        <div class="hero-links">
-          <a href="map.html">Explore the map</a>
-          <a href="game.html">Take the Daily Sort</a>
+    <section class="home-hero" aria-labelledby="hero-title">
+      <div class="home-hero-copy">
+        <p class="eyebrow">A local guide to circular living</p>
+        <h1 id="hero-title">Keep good things going in Hamilton.</h1>
+        <p class="hero-intro">Find practical ways to repair, reuse, borrow, refill and share — with local places and people that make it easier.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="map.html">Explore local resources</a>
+          <a class="text-link" href="guide.html">Check what goes where <span aria-hidden="true">→</span></a>
         </div>
       </div>
-      <p class="hero-credit">Tiffany Falls, Hamilton, ON</p>
+      <figure class="home-hero-photo">
+        <img src="images/tiffany-falls.jpg" alt="Tiffany Falls in Hamilton, with water cascading over layered rock beneath autumn trees" width="1325" height="2000" />
+        <figcaption>Tiffany Falls, Hamilton, Ontario</figcaption>
+      </figure>
     </section>
 
-    <div class="home-sections">
-      <section>
-        <div class="section-head">
-          <h2>Where do you want to start?</h2>
-          <p>Learn what goes in which bin, find a place to repair or borrow, or ask your neighbours for help.</p>
-        </div>
-        <div class="grid-3">
-          <a class="card tile" href="guide.html">
-            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 0 1-14.6 5.9M3.5 12A8.5 8.5 0 0 1 18.1 6.1"/><path d="M18.5 2.5v4h-4M5.5 21.5v-4h4"/></svg></span>
-            <h3>Sorting Guide</h3>
-            <p>Search any item, see what goes in each bin, and print a fridge sheet for home.</p>
-            <span class="go">Open the guide →</span>
-          </a>
-          <a class="card tile" href="game.html">
-            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg></span>
-            <h3>Sorting Game</h3>
-            <p>Take the Daily Sort, the same 10 items for everyone each day, or race the clock in free play.</p>
-            <span class="go">Play now →</span>
-          </a>
-          <a class="card tile" href="map.html">
-            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-            <h3>Circular Map</h3>
-            <p>Find repair cafés, tool libraries, refill shops, community fridges and more across the city.</p>
-            <span class="go">Open the map →</span>
-          </a>
-          <a class="card tile" href="community.html">
-            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span>
-            <h3>Community Q&amp;A</h3>
-            <p>Ask where something goes or where to get it fixed, and help neighbours with answers and references.</p>
-            <span class="go">Ask or answer →</span>
-          </a>
-          <a class="card tile" href="volunteer.html">
-            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.1A5 5 0 0 1 21 19"/></svg></span>
-            <h3>Volunteer</h3>
-            <p>Pitch in with repair events, food rescue, tool libraries and neighbourhood swaps.</p>
-            <span class="go">Get involved →</span>
-          </a>
-          <a class="card tile" href="add-resource.html">
-            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span>
-            <h3>Add a Resource</h3>
-            <p>Know a repair spot, refill shop or sharing group we missed? Help the map grow.</p>
-            <span class="go">Suggest a spot →</span>
-          </a>
-        </div>
-      </section>
+    <section class="home-section actions-section" aria-labelledby="actions-title">
+      <div class="section-head">
+        <p class="eyebrow">Start with one small action</p>
+        <h2 id="actions-title">What are you looking to do?</h2>
+        <p>Explore local options for keeping useful things in use and out of the landfill.</p>
+      </div>
+      <div class="action-grid">
+        <a class="action-card" href="map.html">
+          <span class="action-number">01</span>
+          <h3>Repair something</h3>
+          <p>Find repair cafés, workshops and places to get things fixed.</p>
+          <span class="card-link">Find repair options <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="action-card" href="map.html">
+          <span class="action-number">02</span>
+          <h3>Reuse or shop second-hand</h3>
+          <p>Give useful items another life and discover local reuse options.</p>
+          <span class="card-link">Explore reuse <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="action-card" href="map.html">
+          <span class="action-number">03</span>
+          <h3>Borrow or share</h3>
+          <p>Look for tool libraries, community sharing and things you can borrow.</p>
+          <span class="card-link">Find places to borrow <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="action-card" href="map.html">
+          <span class="action-number">04</span>
+          <h3>Refill and reduce waste</h3>
+          <p>Find refill options and practical ways to avoid single-use packaging.</p>
+          <span class="card-link">Explore local options <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="action-card" href="map.html">
+          <span class="action-number">05</span>
+          <h3>Share or find food</h3>
+          <p>Connect with community fridges, food rescue and neighbourhood growing.</p>
+          <span class="card-link">Find food resources <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="action-card" href="guide.html">
+          <span class="action-number">06</span>
+          <h3>Sort an item</h3>
+          <p>Check local guidance before putting something in the blue, green or garbage bin.</p>
+          <span class="card-link">Open the sorting guide <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+      <p class="section-footnote">The map brings together local places across Hamilton. Check each listing for details before heading out.</p>
+    </section>
 
-      <section>
-        <div class="section-head">
-          <h2>Everyday Items &amp; Beyond the Curb</h2>
-          <p>Start with daily household habits and see where items go when curbside bins aren't the right fit.</p>
-        </div>
-        <div class="grid-3">
-          <div class="card">
-            <h3>Broken Small Appliances &amp; Gear</h3>
-            <p>Skip tossing fixable toasters, lamps, or clothing right away. Check local repair cafés and makerspaces.</p>
-            <span class="tag">Repair &amp; Upcycling</span>
-          </div>
-          <div class="card">
-            <h3>Tools, Soaps &amp; Household Goods</h3>
-            <p>Borrow specialty tools, refill cleaners and personal care bottles, or share items via local Buy Nothing groups.</p>
-            <span class="tag">Borrow • Refill • Share</span>
-          </div>
-          <div class="card">
-            <h3>Surplus Food &amp; Composting</h3>
-            <p>Rescue fresh surplus food through local fridges and food rescue networks, and compost organic waste.</p>
-            <span class="tag">Food Waste &amp; Sharing</span>
-          </div>
-        </div>
-      </section>
-
-      <section>
-        <div class="section-head">
-          <h2>Four habits that make the biggest difference</h2>
-          <p>Small changes at home add up across a whole city.</p>
-        </div>
-        <ol class="steps">
-          <li><strong>Use it up, then compost the rest</strong>Plan meals, eat leftovers first, and put scraps, bones and food soiled paper in the green bin.</li>
-          <li><strong>Repair before you replace</strong>Many broken items only need a small fix. Bring them to a repair café before buying new.</li>
-          <li><strong>Borrow what you rarely use</strong>Ladders, drills and party supplies can come from a tool library or a neighbour.</li>
-          <li><strong>Sort it right the first time</strong>One wrong item can spoil a whole load of recycling. When in doubt, check the guide.</li>
-        </ol>
-      </section>
-    </div>
+    <section class="home-feature">
+      <div>
+        <p class="eyebrow">Get involved locally</p>
+        <h2>Good ideas grow when we take part.</h2>
+        <p>Join a community initiative, lend a hand at a local event or help make this directory more useful.</p>
+      </div>
+      <div class="feature-actions">
+        <a class="btn btn-primary" href="volunteer.html">Find ways to volunteer</a>
+        <a class="text-link" href="map.html">See community resources <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
   </main>
 
-  <footer>
-    Hamilton Circular Living Hub • Built for community reuse, repair, and waste reduction.
+  <footer class="site-footer">
+    <span>Hamilton Circular Hub</span>
+    <span>A practical guide to reusing, repairing and sharing in Hamilton, Ontario.</span>
   </footer>
 </body>
 </html>
