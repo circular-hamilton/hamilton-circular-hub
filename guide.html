@@ -10,6 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="Circular Hub" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="theme-bold.css?v=2" />
+  <link rel="stylesheet" href="home.css" />
   <script src="site.js?v=2" defer></script>
 </head>
 <body>
@@ -19,25 +20,18 @@
       <a class="brand" href="index.html" aria-label="Hamilton Circular Hub, home">
         <span class="brand-word">Hamilton <img class="logo-c" src="logo-c.svg" alt="" width="48" height="48" />ircular Hub</span>
       </a>
-      <nav class="tabs" aria-label="Site sections">
-        <a class="tab" href="index.html"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg>Home</a>
+      <nav class="tabs" aria-label="Main navigation">
+        <a class="tab" href="index.html">Home</a>
+        <a class="tab" href="map.html">Explore</a>
         <div class="nav-group">
-          <button class="tab tab-toggle" type="button" aria-expanded="false" aria-controls="menu-sorting"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 0 1-14.6 5.9M3.5 12A8.5 8.5 0 0 1 18.1 6.1"/><path d="M18.5 2.5v4h-4M5.5 21.5v-4h4"/></svg>Sorting<svg class="tab-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <button class="tab tab-toggle" type="button" aria-expanded="false" aria-controls="menu-sorting">Sorting Guide <span class="tab-caret" aria-hidden="true">⌄</span></button>
           <div class="nav-menu" id="menu-sorting" hidden>
-            <a href="guide.html" aria-current="page"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 0 1-14.6 5.9M3.5 12A8.5 8.5 0 0 1 18.1 6.1"/><path d="M18.5 2.5v4h-4M5.5 21.5v-4h4"/></svg>Sorting Guide</a>
-            <a href="game.html"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg>Sorting Game</a>
-            <a href="print.html"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>Fridge Sheet</a>
+            <a href="guide.html" aria-current="page">What goes where?</a>
+            <a href="game.html">Sorting Game</a>
+            <a href="print.html">Printable Fridge Sheet</a>
           </div>
         </div>
-        <a class="tab" href="map.html"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Circular Map</a>
-        <div class="nav-group">
-          <button class="tab tab-toggle" type="button" aria-expanded="false" aria-controls="menu-community"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.1A5 5 0 0 1 21 19"/></svg>Community<svg class="tab-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-          <div class="nav-menu" id="menu-community" hidden>
-            <a href="community.html"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>Community Q&amp;A</a>
-            <a href="volunteer.html"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.1A5 5 0 0 1 21 19"/></svg>Volunteer</a>
-          </div>
-        </div>
-        <a class="tab" href="add-resource.html"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Add a Resource</a>
+        <a class="tab" href="volunteer.html">Get Involved</a>
       </nav>
     </div>
   </header>
