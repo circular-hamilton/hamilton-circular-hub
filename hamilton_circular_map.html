@@ -173,6 +173,16 @@
       color: var(--muted);
       margin-bottom: 5px;
     }
+    .status-line {
+      display: inline-block;
+      margin-top: 7px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: #f1f5f3;
+      color: #42554a;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
     .asset-notes {
       font-size: 0.9rem;
       line-height: 1.45;
@@ -270,7 +280,7 @@
 <div class="main-container">
   <aside class="sidebar">
     <div class="stats-bar">
-      <span id="resultCount">Showing 31 assets</span>
+      <span id="resultCount">Showing 19 assets</span>
       <span>Hamilton, ON</span>
     </div>
     <div class="asset-list" id="assetList"></div>
@@ -286,414 +296,296 @@
     "id": 1,
     "name": "McQuesten Urban Farm",
     "hub": "East Hamilton",
-    "category": "Food Waste & Sharing",
+    "category": "Food & Growing",
     "type": "Urban Farm",
     "address": "785 Britannia Ave",
     "notes": "Indigenous-led agriculture, fresh produce access",
     "url": "https://www.mcquestenurbanfarm.ca/",
     "lat": 43.2449,
     "lng": -79.7717,
-    "approx": false
+    "approx": false,
+    "status": "Check current programs",
+    "lastReviewed": "2026-12-31"
   },
   {
     "id": 2,
     "name": "Dundas Community Garden",
     "hub": "Dundas & Ancaster",
-    "category": "Food Waste & Sharing",
+    "category": "Food & Growing",
     "type": "Municipal Allotment",
     "address": "70 Olympic Dr (Driver Park)",
     "notes": "Individual plots, organic practices",
     "url": "https://www.hamilton.ca/home-neighbourhood/environmental-stewardship/environmental-plans-strategies/hamiltons-climate-9",
     "lat": 43.2683,
     "lng": -79.9395,
-    "approx": false
+    "approx": false,
+    "status": "Confirmed location",
+    "lastReviewed": "2026-12-31"
   },
   {
     "id": 3,
     "name": "North End Harvest Garden",
     "hub": "Downtown / Central",
-    "category": "Food Waste & Sharing",
+    "category": "Food & Growing",
     "type": "Grassroots Plot",
     "address": "434 Hughson St N",
     "notes": "Communal harvest, accessible raised beds",
     "url": "http://hcgn.ca/",
     "lat": 43.2686,
     "lng": -79.8634,
-    "approx": false
+    "approx": false,
+    "status": "Needs confirmation",
+    "lastReviewed": "2026-12-31"
   },
   {
     "id": 4,
     "name": "Hamilton Victory Gardens",
     "hub": "Hamilton Mountain",
-    "category": "Food Waste & Sharing",
+    "category": "Food & Growing",
     "type": "Food Security Hub",
     "address": "Various (e.g., 435 Mohawk Rd W)",
     "notes": "100% donation-based urban farming",
     "url": "https://www.cotrhamilton.church/victory-gardens",
     "lat": 43.2268,
     "lng": -79.8997,
-    "approx": true
+    "approx": true,
+    "status": "Confirmed location",
+    "lastReviewed": "2026-12-31"
   },
   {
     "id": 5,
     "name": "Hamilton Tool Library",
     "hub": "Downtown / Central",
-    "category": "Borrowing & Tool Sharing",
+    "category": "Borrow & Share",
     "type": "Tool Lending Library",
     "address": "575 King St E",
     "notes": "Membership-based tool & equipment lending",
     "url": "https://hamiltontoollibrary.ca/",
     "lat": 43.2528,
     "lng": -79.8473,
-    "approx": false
-  },
-  {
-    "id": 6,
-    "name": "The Tool Shed Westdale",
-    "hub": "West Hamilton",
-    "category": "Borrowing & Tool Sharing",
-    "type": "Neighborhood Hub",
-    "address": "Westdale South",
-    "notes": "Community-managed neighborhood tool pool",
-    "url": "https://hamiltontoollibrary.ca/",
-    "lat": 43.2588,
-    "lng": -79.9035,
-    "approx": true
+    "approx": false,
+    "status": "Confirmed location",
+    "lastReviewed": "2026-12-31"
   },
   {
     "id": 7,
-    "name": "Action 13 (Dundas Repair Caf\u00e9)",
+    "name": "Action 13 (Dundas Repair Café)",
     "hub": "Dundas & Ancaster",
-    "category": "Repair & Upcycling",
+    "category": "Repair",
     "type": "Community Pop-Up / Event",
     "address": "Dundas Town Hall (60 Main St, Dundas)",
     "notes": "Volunteer repair workshops for textiles, small appliances, and electronics",
     "url": "https://www.action13.ca/events/",
     "lat": 43.2659,
     "lng": -79.9562,
-    "approx": false
+    "approx": false,
+    "status": "Event-based",
+    "lastReviewed": "2026-12-31"
   },
   {
     "id": 8,
-    "name": "HPL Repair Caf\u00e9s",
+    "name": "Hamilton Public Library Repair Cafés",
     "hub": "Downtown / Central",
-    "category": "Repair & Upcycling",
-    "type": "Library Pop-Up / Event",
-    "address": "Various HPL Branches (Central, Red Hill)",
-    "notes": "Free drop-in community fixing events with volunteer fixers",
-    "url": "https://hpl.libnet.info/event/17543332",
+    "category": "Repair",
+    "type": "Library Repair Events",
+    "address": "Various HPL branches (check event listing)",
+    "notes": "Free community repair events at participating branches. Dates and locations vary; check the HPL event page before visiting.",
+    "url": "https://hpl.ca/repair-cafe-volunteer-fixers",
     "lat": 43.2589,
     "lng": -79.8726,
-    "approx": true
-  },
-  {
-    "id": 9,
-    "name": "Bike Friendly Hamilton East",
-    "hub": "East Hamilton",
-    "category": "Repair & Upcycling",
-    "type": "Community Bike Hub",
-    "address": "Barton St E area",
-    "notes": "DIY bike repair stands, refurbished bicycle sales",
-    "url": "https://www.greenventure.ca/repaircafes",
-    "lat": 43.2508,
-    "lng": -79.7985,
-    "approx": true
+    "approx": true,
+    "status": "Event-based",
+    "lastReviewed": "2026-12-31"
   },
   {
     "id": 10,
-    "name": "Green Venture (EcoHouse)",
+    "name": "Green Venture EcoHouse",
     "hub": "East Hamilton",
-    "category": "Repair & Upcycling",
-    "type": "Environmental Hub",
+    "category": "Repair",
+    "type": "Community Sustainability Hub",
     "address": "22 Veevers Dr",
-    "notes": "Home retrofit demos, sustainability workshops, eco-education",
+    "notes": "EcoHouse workshops and community sustainability activities. Check Green Venture's website for current programs and event dates.",
     "url": "https://www.greenventure.ca/",
     "lat": 43.2254,
     "lng": -79.7824,
-    "approx": false
-  },
-  {
-    "id": 11,
-    "name": "A Greener Future",
-    "hub": "Downtown / Central",
-    "category": "Repair & Upcycling",
-    "type": "Community Pop-Up / Event",
-    "address": "Various (Bayfront Park & Shorelines)",
-    "notes": "Pop-up litter cleanups, waste diversion, shoreline restoration",
-    "url": "https://www.agreenerfuture.ca/",
-    "lat": 43.2713,
-    "lng": -79.8725,
-    "approx": true
+    "approx": false,
+    "status": "Check current programs",
+    "lastReviewed": "2026-12-31"
   },
   {
     "id": 12,
     "name": "Crown Point East Community Fridge & Pantry",
     "hub": "East Hamilton",
-    "category": "Food Waste & Sharing",
+    "category": "Food & Growing",
     "type": "Community Fridge / Pantry",
     "address": "204 Ottawa St N (Ottawa Market)",
     "notes": "Outdoor 24/7 fridge & dry goods pantry maintained by CF HamOnt",
     "url": "https://211ontario.ca/service/74098030/community-fridges-hamont-crown-point-east-community-fridge/",
     "lat": 43.2484,
     "lng": -79.818,
-    "approx": false
+    "approx": false,
+    "status": "Confirmed listing",
+    "lastReviewed": "2026-12-31"
   },
   {
     "id": 13,
     "name": "Locke Street Community Fridge",
     "hub": "Downtown / Central",
-    "category": "Food Waste & Sharing",
+    "category": "Food & Growing",
     "type": "Community Fridge",
     "address": "115 Stanley Ave (Blessings Church)",
     "notes": "Outdoor 24/7 low-barrier mutual aid food sharing",
     "url": "https://movetohamont.com/community-fridges-in-hamont/",
     "lat": 43.2519,
     "lng": -79.8856,
-    "approx": false
+    "approx": false,
+    "status": "Needs confirmation",
+    "lastReviewed": "2026-12-31"
   },
   {
     "id": 14,
     "name": "Beasley Community Fridge",
     "hub": "Downtown / Central",
-    "category": "Food Waste & Sharing",
+    "category": "Food & Growing",
     "type": "Community Fridge",
     "address": "249 John St N",
     "notes": "24/7 outdoor community fridge in Downtown Beasley",
     "url": "https://movetohamont.com/community-fridges-in-hamont/",
     "lat": 43.2618,
     "lng": -79.8647,
-    "approx": false
+    "approx": false,
+    "status": "Needs confirmation",
+    "lastReviewed": "2026-12-31"
   },
   {
     "id": 15,
-    "name": "St. Michael\u2019s Community Fridge & Pantry",
+    "name": "St. Michael’s Community Fridge & Pantry",
     "hub": "Hamilton Mountain",
-    "category": "Food Waste & Sharing",
+    "category": "Food & Growing",
     "type": "Community Fridge / Pantry",
     "address": "1188 Fennell Ave E",
     "notes": "Neighborhood 24/7 food sharing node on the Mountain",
     "url": "https://211ontario.ca/service/92861326/st-michaels-anglican-church-community-fridge-and-pantry-at-st-michaels/",
     "lat": 43.2215,
     "lng": -79.8245,
-    "approx": false
+    "approx": false,
+    "status": "Needs confirmation",
+    "lastReviewed": "2026-12-31"
   },
   {
     "id": 16,
     "name": "Eva Rothwell Centre Community Pantry",
     "hub": "Downtown / Central",
-    "category": "Food Waste & Sharing",
+    "category": "Food & Growing",
     "type": "Walk-in Pantry",
     "address": "460 Wentworth St N",
     "notes": "Walk-in food pantry & clothing room serving Lower Hamilton",
     "url": "https://www.evarothwell.ca/",
     "lat": 43.2602,
     "lng": -79.8442,
-    "approx": false
+    "approx": false,
+    "status": "Check current service",
+    "lastReviewed": "2026-12-31"
   },
   {
     "id": 17,
     "name": "Goodwill Fridge King William",
     "hub": "Downtown / Central",
-    "category": "Food Waste & Sharing",
+    "category": "Food & Growing",
     "type": "Community Fridge",
     "address": "225 King William St, Suite 101",
     "notes": "Community fridge access in central Hamilton",
     "url": "https://foodforlife.ca/community-food-programs/",
     "lat": 43.2555,
     "lng": -79.8617,
-    "approx": false
+    "approx": false,
+    "status": "Needs confirmation",
+    "lastReviewed": "2026-12-31"
   },
   {
     "id": 18,
     "name": "Hamilton Community Recycling Centre (Kenora)",
     "hub": "East Hamilton",
-    "category": "Material Recovery",
+    "category": "Recycling & Drop-off",
     "type": "Municipal Depot",
     "address": "460 Kenora Ave",
-    "notes": "E-waste drop-off, metal recycling, hazardous waste, reuse shed",
+    "notes": "Community Recycling Centre for drop-off materials. Reuse sheds operate seasonally; check the City's website for current dates and accepted items.",
     "url": "https://www.hamilton.ca/home-neighbourhood/garbage-recycling/waste-recycling-facilities/community-recycling-centres",
     "lat": 43.2435,
     "lng": -79.7562,
-    "approx": false
+    "approx": false,
+    "status": "Confirmed location",
+    "lastReviewed": "2026-12-31"
   },
   {
     "id": 19,
     "name": "Hamilton Community Recycling Centre (Mountain)",
     "hub": "Hamilton Mountain",
-    "category": "Material Recovery",
+    "category": "Recycling & Drop-off",
     "type": "Municipal Depot",
     "address": "37 Kilbride Rd",
-    "notes": "Multi-material drop-off, electronics, and diversion center",
+    "notes": "Community Recycling Centre for drop-off materials. The Drop 'n' Shop thrift store is also located here. Reuse sheds operate seasonally; check the City's website for current dates and accepted items.",
     "url": "https://www.hamilton.ca/home-neighbourhood/garbage-recycling/waste-recycling-facilities/community-recycling-centres",
     "lat": 43.1995,
     "lng": -79.8648,
-    "approx": false
+    "approx": false,
+    "status": "Confirmed location",
+    "lastReviewed": "2026-12-31"
   },
   {
     "id": 20,
     "name": "Hamilton Community Recycling Centre (Dundas)",
     "hub": "Dundas & Ancaster",
-    "category": "Material Recovery",
+    "category": "Recycling & Drop-off",
     "type": "Municipal Depot",
     "address": "27 Olympic Dr, Dundas",
-    "notes": "Multi-material drop-off, appliances, yard waste, and diversion",
+    "notes": "Community Recycling Centre for drop-off materials. Reuse sheds operate seasonally; check the City's website for current dates and accepted items.",
     "url": "https://www.hamilton.ca/home-neighbourhood/garbage-recycling/waste-recycling-facilities/community-recycling-centres",
     "lat": 43.2672,
     "lng": -79.9412,
-    "approx": false
+    "approx": false,
+    "status": "Confirmed location",
+    "lastReviewed": "2026-12-31"
   },
   {
     "id": 21,
     "name": "The Pale Blue Dot",
     "hub": "Downtown / Central",
-    "category": "Zero Waste & Bulk",
+    "category": "Refill & Low Waste",
     "type": "Refill Station",
     "address": "240 James St N",
     "notes": "Zero-waste household, personal care refills, and low-waste goods",
     "url": "https://www.thepalebluedot.ca/",
     "lat": 43.2633,
     "lng": -79.8663,
-    "approx": false
-  },
-  {
-    "id": 22,
-    "name": "Second Harvest (Hamilton Food Rescue Network)",
-    "hub": "Downtown / Central",
-    "category": "Food Waste & Sharing",
-    "type": "Food Rescue Network",
-    "address": "Hamilton, ON",
-    "notes": "Canada's largest food rescue organization connecting surplus commercial food directly to Hamilton community programs.",
-    "url": "https://www.secondharvest.ca",
-    "lat": 43.2557,
-    "lng": -79.8711,
-    "approx": true
-  },
-  {
-    "id": 23,
-    "name": "Hamilton Public Library - Central Branch Repair Caf\u00e9",
-    "hub": "Downtown / Central",
-    "category": "Repair & Upcycling",
-    "type": "Community Pop-Up / Event",
-    "address": "55 York Blvd, Hamilton, ON L8N 4A8",
-    "notes": "Free monthly community event bringing volunteer fixers to repair broken small appliances, clothing, and electronics.",
-    "url": "https://hpl.ca/repair-cafe-volunteer-fixers",
-    "lat": 43.2591,
-    "lng": -79.8724,
-    "approx": false
-  },
-  {
-    "id": 24,
-    "name": "HPL Red Hill Branch Repair Caf\u00e9",
-    "hub": "East Hamilton",
-    "category": "Repair & Upcycling",
-    "type": "Library Pop-Up / Event",
-    "address": "695 Queenston Rd, Hamilton, ON L8G 1A1",
-    "notes": "East Hamilton community repair event offering hands-on fix-it support and mending assistance.",
-    "url": "https://hpl.ca/repair-cafe-volunteer-fixers",
-    "lat": 43.2323,
-    "lng": -79.7768,
-    "approx": false
-  },
-  {
-    "id": 25,
-    "name": "Green Venture EcoHouse Workshops",
-    "hub": "East Hamilton",
-    "category": "Repair & Upcycling",
-    "type": "Environmental Hub",
-    "address": "22 Veevers Dr, Hamilton, ON L8K 4V7",
-    "notes": "Environmental education hub offering climate action workshops, rainwater harvesting demos, and DIY repair events.",
-    "url": "https://www.greenventure.ca/repaircafes",
-    "lat": 43.2256,
-    "lng": -79.782,
-    "approx": false
+    "approx": false,
+    "status": "Check current hours",
+    "lastReviewed": "2026-12-31"
   },
   {
     "id": 26,
     "name": "HPL Central Makerspace",
     "hub": "Downtown / Central",
-    "category": "Borrowing & Tool Sharing",
+    "category": "Borrow & Share",
     "type": "Public Makerspace / Equipment Sharing",
     "address": "55 York Blvd, Hamilton, ON L8N 4A8",
     "notes": "Free public access to sewing machines, sergers, 3D printers, vinyl cutters, soldering equipment, and craft tools.",
     "url": "https://hpl.ca",
     "lat": 43.2588,
     "lng": -79.8721,
-    "approx": false
-  },
-  {
-    "id": 27,
-    "name": "Green Venture Clothing Swaps",
-    "hub": "East Hamilton",
-    "category": "Textile & Goods Upcycling",
-    "type": "Community Pop-Up / Event",
-    "address": "22 Veevers Dr, Hamilton, ON L8K 4V7",
-    "notes": "Seasonal community pop-up clothing swaps diverting wearable textiles from Hamilton landfills.",
-    "url": "https://www.greenventure.ca/clothing_swap",
-    "lat": 43.2252,
-    "lng": -79.7828,
-    "approx": false
-  },
-  {
-    "id": 28,
-    "name": "Community Living Hamilton Drop 'n' Shop",
-    "hub": "Hamilton Mountain",
-    "category": "Textile & Goods Upcycling",
-    "type": "Thrift / Donation Centre",
-    "address": "37 Kilbride Rd, Hamilton, ON L8W 3P2",
-    "notes": "Non-profit thrift store operated by Community Living Hamilton, in partnership with the City of Hamilton.",
-    "url": "https://dropnshop.ca/",
-    "lat": 43.1998,
-    "lng": -79.8643,
-    "approx": false
-  },
-  {
-    "id": 29,
-    "name": "City of Hamilton Reuse Shed - Kenora",
-    "hub": "East Hamilton",
-    "category": "Borrowing & Tool Sharing",
-    "type": "Municipal Reuse Shed",
-    "address": "460 Kenora Ave, Hamilton, ON L8E 2W2",
-    "notes": "Reuse sheds for Household Hazardous Waste (HHW) materials. Free paint/varnish/stain reuse up to 4 items/day.",
-    "url": "https://www.hamilton.ca/home-neighbourhood/garbage-recycling/waste-recycling-facilities/community-recycling-centres",
-    "lat": 43.2438,
-    "lng": -79.7557,
-    "approx": false
-  },
-  {
-    "id": 30,
-    "name": "City of Hamilton Reuse Shed - Dundas",
-    "hub": "Dundas & Ancaster",
-    "category": "Borrowing & Tool Sharing",
-    "type": "Municipal Reuse Shed",
-    "address": "27 Olympic Dr, Dundas, ON",
-    "notes": "Reuse sheds for Household Hazardous Waste (HHW) materials. Free paint/varnish/stain reuse up to 4 items/day.",
-    "url": "https://www.hamilton.ca/home-neighbourhood/garbage-recycling/waste-recycling-facilities/community-recycling-centres",
-    "lat": 43.2675,
-    "lng": -79.9407,
-    "approx": false
-  },
-  {
-    "id": 31,
-    "name": "City of Hamilton Reuse Shed - Mountain",
-    "hub": "Hamilton Mountain",
-    "category": "Borrowing & Tool Sharing",
-    "type": "Municipal Reuse Shed",
-    "address": "37 Kilbride Rd, Hamilton, ON L8W 3P2",
-    "notes": "Reuse sheds for Household Hazardous Waste (HHW) materials. Free paint/varnish/stain reuse up to 4 items/day.",
-    "url": "https://www.hamilton.ca/home-neighbourhood/garbage-recycling/waste-recycling-facilities/community-recycling-centres",
-    "lat": 43.1992,
-    "lng": -79.8653,
-    "approx": false
+    "approx": false,
+    "status": "Check current access",
+    "lastReviewed": "2026-12-31"
   }
 ];
 
   const CATEGORY_COLORS = {
-    "Food Waste & Sharing": "#2e7d32",
-    "Borrowing & Tool Sharing": "#1565c0",
-    "Repair & Upcycling": "#d84315",
-    "Textile & Goods Upcycling": "#6a1b9a",
-    "Material Recovery": "#455a64",
-    "Zero Waste & Bulk": "#00838f"
+    "Food & Growing": "#2e7d32",
+    "Repair": "#d84315",
+    "Borrow & Share": "#1565c0",
+    "Reuse & Second-hand": "#6a1b9a",
+    "Refill & Low Waste": "#00838f",
+    "Recycling & Drop-off": "#455a64"
   };
 
   // Initialize Map centered on Hamilton, ON
@@ -796,6 +688,7 @@
           <p><strong>Type:</strong> ${item.type} &bull; <strong>Hub:</strong> ${item.hub}</p>
           <p><strong>Location:</strong> ${item.address}${approxTag}</p>
           <p>${item.notes}</p>
+          <p><strong>Status:</strong> ${item.status} · <strong>Last reviewed:</strong> ${item.lastReviewed}</p>
           <a class="popup-btn" href="${item.url}" target="_blank" rel="noopener noreferrer">Visit Website &rarr;</a>
         </div>
       `;
@@ -817,6 +710,7 @@
         <h3>${item.name}</h3>
         <div class="asset-meta">${item.type} &bull; ${item.address}</div>
         <div class="asset-notes">${item.notes}</div>
+        <div class="status-line">${item.status} · Last reviewed: ${item.lastReviewed}</div>
       `;
 
       card.addEventListener('click', () => {
