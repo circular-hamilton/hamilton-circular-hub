@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Community Q&amp;A · Hamilton Circular Living Hub</title>
+  <meta name="description" content="Ask and answer questions about sorting, repair, borrowing, refill and food rescue in Hamilton." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="Circular Hub" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="theme-bold.css?v=2" />
+  <script src="site.js?v=2" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="index.html" aria-label="Hamilton Circular Hub, home">
+        <span class="brand-word">Hamilton <img class="logo-c" src="logo-c.svg" alt="" width="48" height="48" />ircular Hub</span>
+      </a>
+      <nav class="tabs" aria-label="Site sections">
+        <a class="tab" href="index.html"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg>Home</a>
+        <div class="nav-group">
+          <button class="tab tab-toggle" type="button" aria-expanded="false" aria-controls="menu-sorting"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 0 1-14.6 5.9M3.5 12A8.5 8.5 0 0 1 18.1 6.1"/><path d="M18.5 2.5v4h-4M5.5 21.5v-4h4"/></svg>Sorting<svg class="tab-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="nav-menu" id="menu-sorting" hidden>
+            <a href="guide.html"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 0 1-14.6 5.9M3.5 12A8.5 8.5 0 0 1 18.1 6.1"/><path d="M18.5 2.5v4h-4M5.5 21.5v-4h4"/></svg>Sorting Guide</a>
+            <a href="game.html"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg>Sorting Game</a>
+            <a href="print.html"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>Fridge Sheet</a>
+          </div>
+        </div>
+        <a class="tab" href="map.html"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Circular Map</a>
+        <div class="nav-group">
+          <button class="tab tab-toggle" type="button" aria-expanded="false" aria-controls="menu-community"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.1A5 5 0 0 1 21 19"/></svg>Community<svg class="tab-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="nav-menu" id="menu-community" hidden>
+            <a href="community.html" aria-current="page"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>Community Q&amp;A</a>
+            <a href="volunteer.html"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.1A5 5 0 0 1 21 19"/></svg>Volunteer</a>
+          </div>
+        </div>
+        <a class="tab" href="add-resource.html"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Add a Resource</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page">
+    <main id="content" class="window">
+      <div class="window-bar" aria-hidden="true">
+        <span class="icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span>
+        <span class="window-title">Community Q&amp;A</span>
+      </div>
+      <div class="window-body">
+        <div class="page-head">
+          <h1>Community Q&amp;A</h1>
+          <p>
+            Ask where something goes, where to get it fixed, or where to borrow it. Neighbours answer,
+            vote up what helps, and link a reference so everyone can check the source.
+          </p>
+        </div>
+
+        <p class="note warn" style="margin-bottom:24px;">
+          <strong>Preview.</strong> Questions and answers are saved in this browser only, so other people can't see them yet.
+          Posts marked "Example" show how the board works.
+        </p>
+
+        <div class="board">
+          <div id="board" aria-live="polite"></div>
+
+          <aside class="board-side">
+            <div class="card">
+              <h3>Have a question?</h3>
+              <p>Ask about sorting, reuse, repair, borrowing, refill or food rescue in Hamilton.</p>
+              <button class="btn btn-primary" id="askOpen" type="button" style="width:100%;">Ask a question</button>
+            </div>
+            <div class="card">
+              <h3>Board guidelines</h3>
+              <ul class="list yes">
+                <li>Stay on topic: waste, reuse, repair, sharing and food rescue in Hamilton</li>
+                <li>Search first, your question may already be answered</li>
+                <li>Add a reference link when you can (hamilton.ca, an organizer's page)</li>
+                <li>Be kind. Everyone is learning</li>
+                <li>No selling, ads or personal details</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>Quick answers</h3>
+              <p>Most "where does it go" questions are covered in the <a href="guide.html">Sorting Guide</a>. Looking for a place? Try the <a href="map.html">Circular Map</a>.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer>
+    Hamilton Circular Living Hub • Built for community reuse, repair, and waste reduction.
+  </footer>
+
+  <script>
+  (function () {
+    // ---------- Settings ----------
+    const STORE = 'hch-community-v1';
+    const VOTES = 'hch-community-votes-v1';
+
+    const TOPICS = [
+      { id: 'blue-box', label: 'Blue box' },
+      { id: 'green-bin', label: 'Green bin' },
+      { id: 'garbage', label: 'Garbage' },
+      { id: 'e-waste', label: 'E-waste & batteries' },
+      { id: 'hazardous', label: 'Hazardous waste' },
+      { id: 'repair', label: 'Repair' },
+      { id: 'borrow-share', label: 'Borrow & share' },
+      { id: 'refill', label: 'Refill & bulk' },
+      { id: 'food', label: 'Food rescue & compost' },
+      { id: 'places', label: 'Places & map' },
+    ];
+
+    // A question must mention at least one of these to be posted (keeps the board on topic)
+    const KEYWORDS = [
+      'recycl', 'blue box', 'green bin', 'bin', 'box', 'compost', 'organic', 'garbage', 'trash', 'waste', 'landfill',
+      'sort', 'dispos', 'throw', 'toss', 'drop off', 'dropoff', 'e-waste', 'ewaste', 'electronic', 'batter', 'phone',
+      'laptop', 'computer', 'hazard', 'paint', 'chemical', 'propane', 'bulb', 'repair', 'fix', 'broken', 'mend',
+      'sew', 'borrow', 'lend', 'tool', 'library', 'share', 'sharing', 'swap', 'donat', 'give away', 'reuse',
+      'second hand', 'secondhand', 'thrift', 'upcycl', 'refill', 'bulk', 'zero waste', 'food', 'fridge', 'leftover',
+      'scrap', 'circular', 'plastic', 'glass', 'paper', 'cardboard', 'metal', 'textile', 'cloth', 'furniture',
+      'appliance', 'container', 'packag', 'bag', 'bottle', 'jar', 'can ', 'cans', 'volunteer', 'map',
+    ];
+
+    const HOUR = 3600000, DAY = 24 * HOUR;
+
+    // ---------- Example posts (clearly labelled, shown on first visit) ----------
+    function seed() {
+      const now = Date.now();
+      return [
+        {
+          id: 'ex1', example: true, topic: 'green-bin', author: 'Example post', created: now - 2 * DAY, votes: 14,
+          title: 'Does a greasy pizza box go in the blue box?',
+          body: 'The bottom of our pizza box is covered in grease and cheese. Paper box or green bin?',
+          answers: [
+            { id: 'ex1a', example: true, author: 'Example answer', created: now - 2 * DAY + 3 * HOUR, votes: 9, helpful: true,
+              body: 'Green bin. Paper or cardboard with food or grease on it can\'t be recycled, but it composts well. If the lid is clean you can tear it off and put that part in the paper box.',
+              ref: 'guide.html' },
+          ],
+        },
+        {
+          id: 'ex2', example: true, topic: 'e-waste', author: 'Example post', created: now - 5 * DAY, votes: 11,
+          title: 'Where can I take an old phone and laptop?',
+          body: 'Cleaning out a drawer of old electronics and a dead laptop. I know they shouldn\'t go in the garbage.',
+          answers: [
+            { id: 'ex2a', example: true, author: 'Example answer', created: now - 5 * DAY + 6 * HOUR, votes: 6, helpful: false,
+              body: 'Electronics and batteries go to an e-waste drop off, never the garbage. Back up and wipe your data first, and tape the ends of loose batteries.',
+              ref: 'map.html' },
+          ],
+        },
+        {
+          id: 'ex3', example: true, topic: 'blue-box', author: 'Example post', created: now - 1 * DAY, votes: 7,
+          title: 'Can plastic grocery bags go in the blue box?',
+          body: 'I have a pile of plastic bags under the sink. Are they recyclable at the curb?',
+          answers: [
+            { id: 'ex3a', example: true, author: 'Example answer', created: now - 1 * DAY + 2 * HOUR, votes: 5, helpful: false,
+              body: 'Yes, but bag them all together inside one bag and double tie it, then put it in the container box. Loose bags jam the sorting machines.',
+              ref: 'guide.html' },
+          ],
+        },
+        {
+          id: 'ex4', example: true, topic: 'borrow-share', author: 'Example post', created: now - 6 * HOUR, votes: 3,
+          title: 'Anywhere to borrow a pressure washer for a weekend?',
+          body: 'Only need it once to clean the deck. Don\'t want to buy one that sits in the garage.',
+          answers: [],
+        },
+      ];
+    }
+
+    // ---------- Storage ----------
+    function load(key, fallback) {
+      try { const v = JSON.parse(localStorage.getItem(key)); return v == null ? fallback() : v; }
+      catch (e) { return fallback(); }
+    }
+    function persist() {
+      try {
+        localStorage.setItem(STORE, JSON.stringify(posts));
+        localStorage.setItem(VOTES, JSON.stringify(voted));
+      } catch (e) { /* private mode or storage full: board still works for this visit */ }
+    }
+    let posts = load(STORE, seed);
+    if (!Array.isArray(posts)) posts = seed();
+    let voted = load(VOTES, () => ({}));
+
+    // ---------- Helpers ----------
+    const $ = (s, root = document) => root.querySelector(s);
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    const topicLabel = id => (TOPICS.find(t => t.id === id) || { label: 'General' }).label;
+    const isOnTopic = text => { const t = ' ' + text.toLowerCase() + ' '; return KEYWORDS.some(k => t.includes(k)); };
+    const findPost = id => posts.find(p => p.id === id);
+
+    function ago(t) {
+      const s = (Date.now() - t) / 1000;
+      if (s < 60) return 'just now';
+      const m = Math.floor(s / 60); if (m < 60) return m + ' min ago';
+      const h = Math.floor(m / 60); if (h < 24) return h + (h === 1 ? ' hour ago' : ' hours ago');
+      const d = Math.floor(h / 24); if (d < 30) return d + (d === 1 ? ' day ago' : ' days ago');
+      return new Date(t).toLocaleDateString();
+    }
+
+    function refHtml(ref) {
+      if (!ref) return '';
+      const internal = { 'guide.html': 'Sorting Guide', 'map.html': 'Circular Map' };
+      if (internal[ref]) return `<p class="ref">Reference: <a href="${ref}">${internal[ref]}</a></p>`;
+      let url;
+      try { url = new URL(ref); } catch (e) { return ''; }
+      if (url.protocol !== 'https:' && url.protocol !== 'http:') return '';
+      return `<p class="ref">Reference: <a href="${esc(url.href)}" target="_blank" rel="noopener nofollow ugc">${esc(url.hostname.replace(/^www\./, ''))}</a></p>`;
+    }
+
+    const textHtml = s => esc(s).replace(/\n/g, '<br>');
+
+    function voteBtn(kind, id, count) {
+      const key = kind + ':' + id, on = !!voted[key];
+      return `<button class="vote" type="button" data-vote="${key}" aria-pressed="${on}" aria-label="Upvote, ${count} ${count === 1 ? 'vote' : 'votes'}">
+        <span aria-hidden="true">▲</span><span>${count}</span></button>`;
+    }
+
+    // ---------- State ----------
+    const state = { sort: 'top', topic: 'all', q: '', asking: false, error: '' };
+    const board = $('#board');
+
+    // ---------- List view ----------
+    function visiblePosts() {
+      let list = posts.filter(p =>
+        (state.topic === 'all' || p.topic === state.topic) &&
+        (!state.q || (p.title + ' ' + p.body).toLowerCase().includes(state.q)));
+      if (state.sort === 'new') list.sort((a, b) => b.created - a.created);
+      else if (state.sort === 'unanswered') list = list.filter(p => !p.answers.length).sort((a, b) => b.created - a.created);
+      else list.sort((a, b) => b.votes - a.votes || b.created - a.created);
+      return list;
+    }
+
+    function askFormHtml() {
+      return `
+        <form class="card" id="askForm" style="margin-bottom:16px;" novalidate>
+          <h2 style="font-size:1.1rem; margin-bottom:12px;">Ask the community</h2>
+          ${state.error ? `<p class="form-error" role="alert">${esc(state.error)}</p>` : ''}
+          <div class="field">
+            <label for="qTitle">Your question</label>
+            <input type="text" id="qTitle" maxlength="140" required placeholder="For example: Where do I take old paint?" />
+          </div>
+          <div class="field">
+            <label for="qTopic">Topic</label>
+            <select id="qTopic" required>
+              <option value="">Choose a topic</option>
+              ${TOPICS.map(t => `<option value="${t.id}">${esc(t.label)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="field">
+            <label for="qBody">Details <span class="hint">(optional)</span></label>
+            <textarea id="qBody" maxlength="2000" placeholder="What is the item, what have you tried, which part of the city are you in?"></textarea>
+          </div>
+          <div class="field">
+            <label for="qName">Name <span class="hint">(optional, shown publicly)</span></label>
+            <input type="text" id="qName" maxlength="40" placeholder="Neighbour" />
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" type="submit">Post question</button>
+            <button class="btn btn-secondary" type="button" data-action="cancel-ask">Cancel</button>
+          </div>
+        </form>`;
+    }
+
+    function postRow(p) {
+      const n = p.answers.length;
+      const excerpt = p.body.length > 140 ? p.body.slice(0, 140).trim() + '…' : p.body;
+      return `
+        <li class="post">
+          ${voteBtn('post', p.id, p.votes)}
+          <div class="post-main">
+            <a class="post-title" href="#q=${p.id}">${esc(p.title)}</a>
+            ${excerpt ? `<p class="post-excerpt">${esc(excerpt)}</p>` : ''}
+            <div class="meta">
+              <span class="badge">${esc(topicLabel(p.topic))}</span>
+              ${p.example ? '<span class="badge example">Example</span>' : ''}
+              <span>${esc(p.author)}</span>
+              <span>${ago(p.created)}</span>
+              <span>${n === 0 ? 'No answers yet' : n + (n === 1 ? ' answer' : ' answers')}</span>
+              ${p.answers.some(a => a.helpful) ? '<span class="badge helpful">✓ Answered</span>' : ''}
+            </div>
+          </div>
+        </li>`;
+    }
+
+    function renderList() {
+      const list = visiblePosts();
+      const sortBtn = (id, label) => `<button type="button" data-sort="${id}" aria-pressed="${state.sort === id}">${label}</button>`;
+      const chip = (id, label) => `<button type="button" class="chip" data-topic="${id}" aria-pressed="${state.topic === id}">${esc(label)}</button>`;
+      board.innerHTML = `
+        ${state.asking ? askFormHtml() : ''}
+        <div class="toolbar">
+          <input type="search" id="search" aria-label="Search questions" placeholder="Search questions" value="${esc(state.q)}" />
+          <div class="seg" role="group" aria-label="Sort questions">
+            ${sortBtn('top', 'Top')}${sortBtn('new', 'New')}${sortBtn('unanswered', 'Unanswered')}
+          </div>
+        </div>
+        <div class="chips" role="group" aria-label="Filter by topic">
+          ${chip('all', 'All topics')}${TOPICS.map(t => chip(t.id, t.label)).join('')}
+        </div>
+        ${list.length
+          ? `<ul class="posts">${list.map(postRow).join('')}</ul>`
+          : `<p class="empty">No questions here yet. Be the first to ask.</p>`}`;
+    }
+
+    // ---------- Thread view ----------
+    function answerRow(p, a) {
+      return `
+        <li class="post answer${a.helpful ? ' is-helpful' : ''}">
+          ${voteBtn('answer', a.id, a.votes)}
+          <div class="post-main">
+            ${a.helpful ? '<span class="badge helpful">✓ Marked helpful by the asker</span>' : ''}
+            <div class="post-body" style="margin-top:${a.helpful ? '8px' : '0'};">${textHtml(a.body)}</div>
+            ${refHtml(a.ref)}
+            <div class="meta">
+              ${a.example ? '<span class="badge example">Example</span>' : ''}
+              <span>${esc(a.author)}</span>
+              <span>${ago(a.created)}</span>
+              ${p.mine && !a.helpful ? `<button type="button" class="link-btn" data-helpful="${a.id}">Mark as helpful</button>` : ''}
+              ${a.mine ? `<button type="button" class="link-btn" data-del-answer="${a.id}">Delete</button>` : ''}
+            </div>
+          </div>
+        </li>`;
+    }
+
+    function renderThread(p) {
+      const answers = [...p.answers].sort((a, b) => (b.helpful - a.helpful) || (b.votes - a.votes) || (a.created - b.created));
+      const n = answers.length;
+      board.innerHTML = `
+        <p style="margin-bottom:14px;"><a href="#" class="btn btn-secondary" data-action="back">← All questions</a></p>
+        <article class="post">
+          ${voteBtn('post', p.id, p.votes)}
+          <div class="post-main">
+            <h2 id="threadTitle" tabindex="-1" style="font-size:1.25rem; line-height:1.3;">${esc(p.title)}</h2>
+            ${p.body ? `<div class="post-body">${textHtml(p.body)}</div>` : ''}
+            <div class="meta">
+              <span class="badge">${esc(topicLabel(p.topic))}</span>
+              ${p.example ? '<span class="badge example">Example</span>' : ''}
+              <span>Asked by ${esc(p.author)}</span>
+              <span>${ago(p.created)}</span>
+              ${p.mine ? `<button type="button" class="link-btn" data-del-post="${p.id}">Delete question</button>` : ''}
+            </div>
+          </div>
+        </article>
+
+        <h3 style="margin-top:22px; font-size:1.05rem;">${n === 0 ? 'No answers yet' : n + (n === 1 ? ' answer' : ' answers')}</h3>
+        ${n ? `<ul class="answers">${answers.map(a => answerRow(p, a)).join('')}</ul>` : '<p class="empty" style="margin:12px 0 24px;">Know the answer? Help a neighbour out.</p>'}
+
+        <form class="card" id="answerForm" novalidate>
+          <h3 style="font-size:1.05rem; margin-bottom:12px;">Your answer</h3>
+          ${state.error ? `<p class="form-error" role="alert">${esc(state.error)}</p>` : ''}
+          <div class="field">
+            <label for="aBody">Answer</label>
+            <textarea id="aBody" maxlength="2000" required placeholder="Share what you know, and where you learned it."></textarea>
+          </div>
+          <div class="field">
+            <label for="aRef">Reference link <span class="hint">(optional, for example a hamilton.ca page)</span></label>
+            <input type="url" id="aRef" maxlength="300" placeholder="https://" />
+          </div>
+          <div class="field">
+            <label for="aName">Name <span class="hint">(optional, shown publicly)</span></label>
+            <input type="text" id="aName" maxlength="40" placeholder="Neighbour" />
+          </div>
+          <button class="btn btn-primary" type="submit">Post answer</button>
+        </form>`;
+    }
+
+    // ---------- Routing ----------
+    function currentId() {
+      const m = location.hash.match(/^#q=([\w-]+)$/);
+      return m ? m[1] : null;
+    }
+    function render(focus) {
+      const id = currentId();
+      const p = id && findPost(id);
+      if (p) {
+        renderThread(p);
+        if (focus) $('#threadTitle').focus();
+      } else {
+        renderList();
+      }
+    }
+    window.addEventListener('hashchange', () => { state.error = ''; render(true); });
+
+    // ---------- Events ----------
+    board.addEventListener('click', e => {
+      const t = e.target.closest('button, a');
+      if (!t) return;
+
+      if (t.dataset.vote) {
+        const [kind, id] = t.dataset.vote.split(':');
+        let item;
+        if (kind === 'post') item = findPost(id);
+        else posts.some(p => (item = p.answers.find(a => a.id === id)));
+        if (!item) return;
+        if (voted[t.dataset.vote]) { delete voted[t.dataset.vote]; item.votes--; }
+        else { voted[t.dataset.vote] = true; item.votes++; }
+        persist(); render();
+        const again = board.querySelector(`[data-vote="${t.dataset.vote}"]`);
+        if (again) again.focus();
+        return;
+      }
+      if (t.dataset.sort) { state.sort = t.dataset.sort; render(); board.querySelector(`[data-sort="${state.sort}"]`).focus(); return; }
+      if (t.dataset.topic) { state.topic = t.dataset.topic; render(); board.querySelector(`[data-topic="${state.topic}"]`).focus(); return; }
+      if (t.dataset.action === 'cancel-ask') { state.asking = false; state.error = ''; render(); $('#askOpen').focus(); return; }
+      if (t.dataset.action === 'back') { e.preventDefault(); history.pushState('', '', location.pathname); state.error = ''; render(); return; }
+
+      if (t.dataset.helpful) {
+        const p = findPost(currentId());
+        if (!p || !p.mine) return;
+        p.answers.forEach(a => { a.helpful = a.id === t.dataset.helpful; });
+        persist(); render();
+        return;
+      }
+      if (t.dataset.delAnswer) {
+        const p = findPost(currentId());
+        if (!p || !confirm('Delete your answer?')) return;
+        p.answers = p.answers.filter(a => !(a.id === t.dataset.delAnswer && a.mine));
+        persist(); render();
+        return;
+      }
+      if (t.dataset.delPost) {
+        if (!confirm('Delete your question and its answers?')) return;
+        posts = posts.filter(p => !(p.id === t.dataset.delPost && p.mine));
+        persist(); history.pushState('', '', location.pathname); render();
+        return;
+      }
+    });
+
+    board.addEventListener('input', e => {
+      if (e.target.id !== 'search') return;
+      state.q = e.target.value.trim().toLowerCase();
+      const pos = e.target.selectionStart;
+      render();
+      const s = $('#search'); s.focus(); s.setSelectionRange(pos, pos);
+    });
+
+    board.addEventListener('submit', e => {
+      e.preventDefault();
+
+      if (e.target.id === 'askForm') {
+        const title = $('#qTitle').value.trim();
+        const topic = $('#qTopic').value;
+        const body = $('#qBody').value.trim();
+        const author = $('#qName').value.trim() || 'Neighbour';
+        const keep = () => { const v = { title, topic, body, name: $('#qName').value }; render(); $('#qTitle').value = v.title; $('#qTopic').value = v.topic; $('#qBody').value = v.body; $('#qName').value = v.name; $('#qTitle').focus(); };
+
+        if (title.length < 10) { state.error = 'Please write your question in at least 10 characters.'; return keep(); }
+        if (!topic) { state.error = 'Please choose a topic so the right people see your question.'; return keep(); }
+        if (!isOnTopic(title + ' ' + body)) {
+          state.error = 'This board is only for questions about sorting, reuse, repair, borrowing, refill and food rescue in Hamilton. Try naming the item or service you mean.';
+          return keep();
+        }
+        const p = { id: uid(), mine: true, topic, author, created: Date.now(), votes: 0, title, body, answers: [] };
+        posts.push(p);
+        state.asking = false; state.error = '';
+        persist();
+        location.hash = 'q=' + p.id;
+        return;
+      }
+
+      if (e.target.id === 'answerForm') {
+        const p = findPost(currentId());
+        if (!p) return;
+        const body = $('#aBody').value.trim();
+        const refRaw = $('#aRef').value.trim();
+        const author = $('#aName').value.trim() || 'Neighbour';
+        const keep = () => { const v = { body, ref: refRaw, name: $('#aName').value }; render(); $('#aBody').value = v.body; $('#aRef').value = v.ref; $('#aName').value = v.name; $('#aBody').focus(); };
+
+        if (body.length < 10) { state.error = 'Please write an answer of at least 10 characters.'; return keep(); }
+        if (refRaw && !/^https?:\/\/[^\s]+\.[^\s]+$/i.test(refRaw)) { state.error = 'The reference link should start with https:// (for example https://www.hamilton.ca).'; return keep(); }
+        p.answers.push({ id: uid(), mine: true, author, created: Date.now(), votes: 0, helpful: false, body, ref: refRaw });
+        state.error = '';
+        persist(); render();
+        return;
+      }
+    });
+
+    $('#askOpen').addEventListener('click', () => {
+      if (currentId()) history.pushState('', '', location.pathname);
+      state.asking = true; state.error = '';
+      render();
+      $('#qTitle').focus();
+    });
+
+    render();
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sorting Game | Hamilton Circular Living Hub</title>
+<meta name="description" content="A timed game for practising Hamilton's blue box, green bin, garbage and e-waste sorting.">
+<style>
+:root{
+  /* matched to the Hamilton Circular Hub palette */
+  --bg:#ffffff; --surface:#f7f9f7; --soft:#eef5f0; --ink:#1a2620; --muted:#56685e; --line:#dce4df;
+  --green:#235d3a; --green-dark:#184329; --accent:#d97724; --good:#235d3a; --bad:#c0392b;
+  --recycle:#1f6fd1; --paper:#1d4f91; --organics:#2e7d32; --garbage:#3c4248; --ewaste:#6a1b9a;
+  --display:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --body:var(--display);
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+/* Same text scaling as the rest of the site: about 16px on phones up to 20px on large screens */
+html{font-size:clamp(16px, 0.85rem + 0.4vw, 20px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.6;overflow-x:hidden}
+/* Fill the frame like the other pages; the play area itself stays centred */
+.app{width:100%;padding:clamp(16px,2.5vw,36px);display:flex;flex-direction:column}
+.game{width:100%;max-width:1200px;margin:0 auto}
+h1,h2{font-family:var(--display);font-weight:700;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,.card:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.hidden{display:none!important}
+
+/* ---------- Menu ---------- */
+.menu{padding:4px 0}
+.menu h1{font-size:clamp(1.35rem,1.1rem + 0.7vw,1.8rem);line-height:1.25;color:var(--green)}
+.menu .lede{color:var(--muted);max-width:72ch;margin:.5rem 0 1.4rem}
+.field{margin-bottom:1.4rem}
+.field h2{font-size:1.05rem;margin-bottom:.5rem}
+.choices{display:flex;flex-wrap:wrap;gap:10px}
+.choice{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.6rem 1rem;min-height:44px;text-align:left;font-weight:600;font-size:1rem}
+.choice small{display:block;color:var(--muted);font-size:.86rem;font-weight:400}
+.choice[aria-pressed="true"]{border-color:var(--green);background:var(--green);color:#fff}
+.choice[aria-pressed="true"] small{color:inherit;opacity:.8}
+.primary{background:var(--green);color:#fff;border:none;border-radius:8px;padding:.65rem 1.2rem;min-height:44px;font-weight:600;font-size:1rem}
+.primary:hover{background:var(--green-dark)}
+.secondary{background:var(--soft);color:var(--green);border:1px solid var(--line);border-radius:8px;padding:.65rem 1.2rem;min-height:44px;font-weight:600;font-size:1rem}
+.best{color:var(--muted);font-size:.96rem;margin-top:.8rem}
+
+/* ---------- Game HUD ---------- */
+.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.5rem .8rem}
+.stat span{display:block;font-size:.84rem;color:var(--muted)}
+.stat b{font-size:1.45rem}
+.mult b{color:var(--ink)}
+.mult.hot{background:var(--accent);border-color:var(--accent)} .mult.hot span,.mult.hot b{color:#fff}
+.timebar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-bottom:6px}
+.timebar i{display:block;height:100%;width:100%;background:var(--green);transform-origin:left}
+.timebar.low i{background:var(--bad)}
+.streak{display:flex;gap:4px;justify-content:flex-end;font-size:.86rem;color:var(--muted);align-items:center}
+.streak i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.streak i.on{background:var(--accent)}
+
+/* ---------- Play area ---------- */
+.stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:240px;padding-top:40px;position:relative}
+.card{touch-action:none;user-select:none;-webkit-user-select:none;background:var(--bg);
+  border:1px solid var(--line);border-radius:12px;width:11.5rem;padding:1.1rem .75rem;text-align:center;cursor:grab;
+  box-shadow:0 2px 8px rgba(35,93,58,.12);position:relative;z-index:5}
+.card.dragging{cursor:grabbing;border-color:var(--green);box-shadow:0 12px 24px rgba(35,93,58,.22);transition:none}
+.card.return{transition:transform .2s ease}
+.card .emoji{font-size:4rem;line-height:1.1;height:4.5rem;display:flex;align-items:center;justify-content:center}
+.emo{width:1em;height:1em;vertical-align:-0.12em;pointer-events:none;-webkit-user-drag:none}
+.card .emo{width:4.25rem;height:4.25rem}
+.card .name{font-weight:700;font-size:1.05rem;margin-top:.4rem}
+.hint{color:var(--muted);font-size:.92rem;margin-top:.9rem;text-align:center}
+.toast{position:absolute;top:6px;left:0;right:0;text-align:center;font-weight:700;font-size:1.3rem;opacity:0;pointer-events:none}
+.toast.show{animation:pop .9s ease forwards}
+.toast.good{color:var(--good)} .toast.bad{color:var(--bad);font-size:1.05rem}
+@keyframes pop{0%{opacity:0;transform:translateY(8px)}15%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-12px)}}
+
+/* ---------- Bins (the memorable bit) ---------- */
+/* Each bin is drawn as a curbside cart: lid with handle, ribbed body, two wheels. All bins share one height. */
+.bins{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:14px 12px;padding-top:2rem}
+.bin{flex:1 1 0;min-width:0;max-width:14rem;border:none;background:none;padding:0 0 .7rem;position:relative;
+  display:flex;flex-direction:column;align-items:center;--c:var(--garbage)}
+/* Lid, slightly wider than the body, with a handle on top */
+.bin .lid{position:relative;width:94%;height:1.1rem;background:var(--c);border-radius:7px 7px 2px 2px;filter:brightness(.78);
+  transform-origin:8% 100%;transition:transform .18s ease;margin-top:.55rem}
+.bin .lid::before{content:"";position:absolute;left:50%;top:-.6rem;transform:translateX(-50%);width:36%;height:.7rem;
+  border:.22rem solid var(--c);border-bottom:none;border-radius:.5rem .5rem 0 0}
+/* Body: tapers toward the bottom, darker rim under the lid, moulded vertical ribs */
+.bin .body{position:relative;flex:1 1 auto;width:86%;background-color:var(--c);color:#fff;
+  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 3px,transparent 3px 22px);
+  border-radius:3px 3px 10px 10px;padding:1.2rem .5rem 1.1rem;
+  text-align:center;min-height:8rem;display:flex;flex-direction:column;justify-content:center;
+  clip-path:polygon(0 0,100% 0,95% 100%,5% 100%)}
+.bin .body::before{content:"";position:absolute;left:0;right:0;top:0;height:.45rem;background:rgba(0,0,0,.18)}
+/* Wheels */
+.bin::before,.bin::after{content:"";position:absolute;z-index:1;bottom:0;width:1.25rem;height:1.25rem;border-radius:50%;
+  background:#2a2f33;box-shadow:inset 0 0 0 .3rem #4a5157}
+.bin::before{left:16%}
+.bin::after{right:16%}
+.bin .ico{font-size:1.8rem;line-height:1}
+.bin .ico .emo{width:1.9rem;height:1.9rem}
+.mistakes .emo{width:1.4rem;height:1.4rem;vertical-align:-.3rem}
+.bin .bname{font-weight:700;font-size:1.02rem}
+.bin .bsub{font-size:.8rem;opacity:.9;line-height:1.25}
+.bin .key{font-size:.78rem;opacity:.75;margin-top:4px}
+.bin.over .lid{transform:rotate(-28deg) translateY(-4px)}
+.bin.right .body{box-shadow:inset 0 0 0 4px var(--good)}
+.bin.right{animation:bump .35s}
+.bin.wrong{animation:shake .35s}
+.bin.wrong .body{box-shadow:inset 0 0 0 4px var(--bad)}
+@keyframes bump{50%{transform:translateY(-6px)}}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* ---------- Results ---------- */
+.over{padding:4px 0}
+.over h1{font-size:clamp(1.35rem,1.1rem + 0.7vw,1.8rem);color:var(--green)}
+.final{font-weight:800;font-size:clamp(2.6rem,9vw,4rem);line-height:1;margin:8px 0}
+.summary{display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:10px;margin:1rem 0 1.5rem}
+.mistakes{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;margin-bottom:1.4rem}
+.mistakes h2{font-size:1.1rem;margin-bottom:.5rem;color:var(--green)}
+.mistakes li{margin:.5rem 0;list-style:none}
+.mistakes ul{padding:0;margin:0}
+.mistakes .tip{color:var(--muted);font-size:.92rem}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+
+/* ---------- Daily challenge ---------- */
+.daily-card{background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;
+  padding:1rem 1.2rem;margin-bottom:1.6rem;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.daily-card h2{font-size:1.15rem;color:var(--green);margin-bottom:.2rem}
+.daily-card p{color:var(--muted);font-size:.96rem;margin:0}
+.squares{display:inline-flex;gap:4px;vertical-align:-.15em;margin-left:4px}
+.squares i{width:1rem;height:1rem;border-radius:3px;background:var(--line)}
+.squares i.g{background:var(--good)} .squares i.r{background:var(--bad)}
+.daily-share{background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:1rem 1.1rem;margin-bottom:1.4rem}
+.daily-share h2{font-size:1.1rem;color:var(--green);margin-bottom:.4rem}
+.daily-share p{margin:.3rem 0}
+.daily-share .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:.7rem}
+.copied{color:var(--green);font-weight:600}
+
+@media (max-width:640px){
+  .hud{grid-template-columns:repeat(2,1fr)}
+  .bin{flex:0 0 calc(33.333% - 7px)}
+  .bin .bsub{display:none}
+  .bin .bname{font-size:.88rem;line-height:1.15}
+  .bin .body{min-height:5.75rem;padding:.9rem .25rem .8rem}
+  .bin::before,.bin::after{width:1rem;height:1rem;box-shadow:inset 0 0 0 .25rem #4a5157}
+  .card{width:9.5rem} .card .emoji{font-size:3.2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- MENU -->
+  <section class="menu" id="menu">
+    <h1>How fast can you sort?</h1>
+    <p class="lede">Drag each item into the right bin before the clock runs out. Bins follow Hamilton's curbside program. Get several right in a row to build a score multiplier.</p>
+
+    <div class="daily-card" id="dailyCard"></div>
+
+    <div class="field">
+      <h2>Difficulty</h2>
+      <div class="choices" id="levelChoices"></div>
+    </div>
+    <div class="field">
+      <h2>Number of items</h2>
+      <div class="choices" id="countChoices"></div>
+    </div>
+
+    <button class="primary" id="startBtn">Start sorting</button>
+    <p class="best" id="bestText"></p>
+  </section>
+
+  <!-- GAME -->
+  <section class="game hidden" id="game" style="display:flex;flex-direction:column;flex:1">
+    <div class="hud">
+      <div class="stat"><span>Score</span><b id="score">0</b></div>
+      <div class="stat mult" id="multBox"><span>Multiplier</span><b id="mult">x1</b></div>
+      <div class="stat"><span>Time</span><b id="time">0</b></div>
+      <div class="stat"><span>Items left</span><b id="left">0</b></div>
+    </div>
+    <div class="timebar" id="timebar"><i id="timefill"></i></div>
+    <div class="streak" id="streak"></div>
+
+    <div class="stage" id="stage">
+      <div class="toast" id="toast"></div>
+      <div class="card" id="card" tabindex="0" aria-live="polite">
+        <div class="emoji" id="cardEmoji"></div>
+        <div class="name" id="cardName"></div>
+      </div>
+      <p class="hint">Drag to a bin, tap a bin, or press 1 to 5</p>
+    </div>
+
+    <div class="bins" id="bins"></div>
+  </section>
+
+  <!-- GAME OVER -->
+  <section class="over hidden" id="over">
+    <h1 id="overTitle">Time's up</h1>
+    <div class="final" id="finalScore">0</div>
+    <p id="newBest" class="best"></p>
+    <div class="summary" id="summary"></div>
+    <div class="daily-share hidden" id="dailyShare"></div>
+    <div class="mistakes" id="mistakes"></div>
+    <div class="actions">
+      <button class="primary" id="againBtn">Play again</button>
+      <button class="secondary" id="menuBtn">Change settings</button>
+    </div>
+  </section>
+</div>
+
+<script>
+/* =========================================================
+   CONFIG: edit bins, items and levels here to match local rules
+   ========================================================= */
+const BINS = [
+  { id:"recycle",  name:"Containers", sub:"Blue box: bottles, cans, cartons, jars", icon:"♻️", color:"var(--recycle)" },
+  { id:"paper",    name:"Paper",      sub:"Blue box: paper and cardboard",          icon:"📄", color:"var(--paper)" },
+  { id:"organics", name:"Green bin",  sub:"Food and food soiled paper",             icon:"🍂", color:"var(--organics)" },
+  { id:"garbage",  name:"Garbage",    sub:"Landfill",                               icon:"🗑️", color:"var(--garbage)" },
+  { id:"ewaste",   name:"E-waste",    sub:"Electronics and batteries, drop off",    icon:"🔌", color:"var(--ewaste)" },
+];
+
+// tier 1 = obvious, tier 2 = everyday, tier 3 = tricky. t = tip shown on mistakes
+const ITEMS = [
+  // Tier 1
+  { n:"Plastic bottle", e:"🧴", b:"recycle", tier:1 },
+  { n:"Soup can", e:"🥫", b:"recycle", tier:1 },
+  { n:"Glass jar", e:"🫙", b:"recycle", tier:1 },
+  { n:"Milk jug", e:"🥛", b:"recycle", tier:1 },
+  { n:"Newspaper", e:"📰", b:"paper", tier:1 },
+  { n:"Cardboard box", e:"📦", b:"paper", tier:1 },
+  { n:"Envelope", e:"✉️", b:"paper", tier:1 },
+  { n:"Old notebook", e:"📓", b:"paper", tier:1 },
+  { n:"Banana peel", e:"🍌", b:"organics", tier:1 },
+  { n:"Apple core", e:"🍎", b:"organics", tier:1 },
+  { n:"Stale bread", e:"🍞", b:"organics", tier:1 },
+  { n:"Carrot peels", e:"🥕", b:"organics", tier:1 },
+  { n:"Broken toy", e:"🧸", b:"garbage", tier:1 },
+  { n:"Candy wrapper", e:"🍬", b:"garbage", tier:1 },
+  { n:"Old toothbrush", e:"🪥", b:"garbage", tier:1 },
+  { n:"Rubber gloves", e:"🧤", b:"garbage", tier:1 },
+  // Tier 2
+  { n:"Juice box", e:"🧃", b:"recycle", tier:2, t:"Cartons go with containers in most programs." },
+  { n:"Shampoo bottle", e:"🧴", b:"recycle", tier:2, t:"Rinse it out and recycle it." },
+  { n:"Metal jar lid", e:"🫙", b:"recycle", tier:2, t:"Metal lids go in the container box." },
+  { n:"Cereal box", e:"🥣", b:"paper", tier:2, t:"Boxboard goes with paper. Remove the plastic liner." },
+  { n:"Brown paper bag", e:"🛍️", b:"organics", tier:2, t:"In Hamilton, brown paper bags go in the green bin." },
+  { n:"Junk mail", e:"📬", b:"paper", tier:2 },
+  { n:"Coffee grounds", e:"☕", b:"organics", tier:2, t:"Grounds and paper filters are compostable." },
+  { n:"Tea bag", e:"🍵", b:"organics", tier:2 },
+  { n:"Chicken bones", e:"🍗", b:"organics", tier:2, t:"Green bin programs accept meat and bones." },
+  { n:"Fish scraps", e:"🐟", b:"organics", tier:2 },
+  { n:"Plastic cutlery", e:"🍴", b:"garbage", tier:2, t:"Too small and mixed to recycle." },
+  { n:"Old light bulb", e:"💡", b:"garbage", tier:2, t:"Incandescent bulbs go in garbage. CFLs are hazardous waste." },
+  { n:"Mirror", e:"🪞", b:"garbage", tier:2, t:"Mirror glass is not the same as bottle glass." },
+  // Tier 3
+  { n:"Greasy pizza box", e:"🍕", b:"organics", tier:3, t:"Paper or cardboard with food on it goes in the green bin." },
+  { n:"Used paper towel", e:"🧻", b:"organics", tier:3, t:"Paper towels go in the green bin." },
+  { n:"Popcorn kernels", e:"🍿", b:"organics", tier:3 },
+  { n:"Nut shells", e:"🥜", b:"organics", tier:3 },
+  { n:"Broken wine glass", e:"🍷", b:"garbage", tier:3, t:"Drinking glasses and broken glass get an Oops sticker in the blue box. Wrap it and put it in garbage." },
+  { n:"Ceramic plate", e:"🍽️", b:"garbage", tier:3, t:"Ceramics are not recyclable glass." },
+  { n:"Waxed paper", e:"🧾", b:"organics", tier:3, t:"Waxed paper goes in the green bin, not the paper box." },
+  { n:"Used tissues", e:"🤧", b:"organics", tier:3, t:"Facial tissues go in the green bin." },
+  { n:"Hardcover book cover", e:"📕", b:"garbage", tier:3, t:"Hard book covers go in garbage. The inside pages are paper." },
+  { n:"Plastic bags", e:"🛍️", b:"recycle", tier:3, t:"Bag all plastic bags together, double tie, and put them in the container box." },
+  { n:"Disposable mask", e:"😷", b:"garbage", tier:3 },
+  { n:"Shiny gift wrap", e:"🎁", b:"garbage", tier:3, t:"Foil and glitter wrap cannot be recycled with paper." },
+  { n:"Chewing gum", e:"🫧", b:"garbage", tier:3 },
+  { n:"Toilet paper roll", e:"🧻", b:"paper", tier:3, t:"The cardboard tube is clean paper." },
+  { n:"Sticky notes", e:"📝", b:"paper", tier:3, t:"The small amount of adhesive is fine." },
+  { n:"Honey jar", e:"🍯", b:"recycle", tier:2, t:"Empty glass jars are recyclable. Rinse first." },
+  { n:"Ice cream tub", e:"🍨", b:"recycle", tier:3, t:"Rinsed tubs (margarine, yogurt, ice cream) go in the container box." },
+  // E-waste
+  { n:"Old phone", e:"📱", b:"ewaste", tier:1 },
+  { n:"Laptop", e:"💻", b:"ewaste", tier:1 },
+  { n:"Old TV", e:"📺", b:"ewaste", tier:1 },
+  { n:"Batteries", e:"🔋", b:"ewaste", tier:2, t:"Batteries can start fires in garbage trucks. Take them to a drop off." },
+  { n:"Charging cable", e:"🔌", b:"ewaste", tier:2, t:"Cables and chargers are electronics." },
+  { n:"Headphones", e:"🎧", b:"ewaste", tier:2 },
+  { n:"Keyboard", e:"⌨️", b:"ewaste", tier:2 },
+  { n:"Computer mouse", e:"🖱️", b:"ewaste", tier:2 },
+  { n:"Game controller", e:"🎮", b:"ewaste", tier:3, t:"Anything with a plug or battery is e-waste." },
+  { n:"Smart watch", e:"⌚", b:"ewaste", tier:3, t:"Small electronics still have batteries and metals worth recovering." },
+  { n:"Electric toothbrush", e:"🪥", b:"ewaste", tier:3, t:"A regular toothbrush is garbage, but a battery powered one is e-waste." },
+];
+
+// tiers: which item tiers appear. secPerItem: total time = items x secPerItem
+const LEVELS = {
+  easy:   { label:"Easy",   desc:"Common items, 6 s each",   tiers:[1],   secPerItem:6, penalty:0 },
+  medium: { label:"Medium", desc:"Everyday items, 4 s each", tiers:[1,2], secPerItem:4, penalty:5 },
+  hard:   { label:"Hard",   desc:"Tricky items, 3 s each",   tiers:[2,3], secPerItem:3, penalty:10 },
+};
+const COUNTS = [10, 20, 30, 50];
+
+const BASE_POINTS = 10;       // points per correct item before multiplier
+const STREAK_STEP = 3;        // correct in a row needed to raise multiplier
+const MAX_MULT = 5;
+const TIME_BONUS_PER_SEC = 5; // if all items are sorted before time runs out
+
+/* ========================================================= */
+const $ = id => document.getElementById(id);
+
+// Twemoji icons so every item looks the same on every device. Falls back to native emoji if offline.
+const TWEMOJI = "https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/";
+function emojiCode(e){
+  const cps = [...e].map(c => c.codePointAt(0).toString(16));
+  return (e.includes("\u200d") ? cps : cps.filter(c => c !== "fe0f")).join("-");
+}
+function icon(e){
+  return `<img class="emo" src="${TWEMOJI}${emojiCode(e)}.svg" alt="" draggable="false" data-fallback="${e}" onerror="this.replaceWith(this.dataset.fallback)">`;
+}
+// preload item icons so the first drag never shows a blank card
+ITEMS.forEach(it => { const i = new Image(); i.src = TWEMOJI + emojiCode(it.e) + ".svg"; });
+const settings = { level:"medium", count:20, mode:"free" };
+
+/* ---------- Daily challenge: same 10 items for everyone each day ---------- */
+const DAILY = { count:10, secPerItem:4, penalty:5, mix:[3,4,3], epoch:"2026-12-01" }; // mix = items from tier 1, 2, 3
+const today = () => new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD in the player's time zone
+const dayBefore = d => new Date(Date.parse(d) - 86400000).toISOString().slice(0,10);
+const dailyNumber = d => Math.floor((Date.parse(d) - Date.parse(DAILY.epoch)) / 86400000) + 1;
+function seededRandom(str){
+  let h = 1779033703 ^ str.length;
+  for(let i=0;i<str.length;i++){ h = Math.imul(h ^ str.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; }
+  return () => { h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
+}
+function dailyDeck(d){
+  const rnd = seededRandom("hch-daily-" + d);
+  const pick = (tier, n) => {
+    const pool = ITEMS.filter(it => it.tier === tier);
+    for(let i=pool.length-1;i>0;i--){ const j = Math.floor(rnd()*(i+1)); [pool[i],pool[j]] = [pool[j],pool[i]]; }
+    return pool.slice(0, n);
+  };
+  return [...pick(1, DAILY.mix[0]), ...pick(2, DAILY.mix[1]), ...pick(3, DAILY.mix[2])]; // easy to tricky
+}
+const dailyRecord = d => store("hch-daily-" + d);
+function dailyStreak(){
+  const st = store("hch-daily-streak"), d = today();
+  return st && (st.last === d || st.last === dayBefore(d)) ? st.count : 0;
+}
+function squaresHtml(sq){ return `<span class="squares" aria-hidden="true">${sq.split(",").map(c => `<i class="${c}"></i>`).join("")}</span>`; }
+function renderDaily(){
+  const d = today(), rec = dailyRecord(d), streak = dailyStreak();
+  $("dailyCard").innerHTML = `
+    <div>
+      <h2>Daily Sort #${dailyNumber(d)}</h2>
+      <p>${rec
+        ? `Today: ${rec.correct}/${rec.total} correct${squaresHtml(rec.sq)}`
+        : `10 items, the same for everyone today, from easy to tricky. 4 seconds each.`}
+        ${streak ? ` · ${streak} day streak` : ""}</p>
+    </div>
+    <button class="primary" id="dailyBtn">${rec ? "Play again for practice" : "Play today's challenge"}</button>`;
+}
+// First attempt each day counts toward the result and the streak
+function saveDaily(final){
+  const d = S.date;
+  if(dailyRecord(d)) return false;
+  const sq = Array.from({length:S.deck.length}, (_,i) => S.results[i] === true ? "g" : S.results[i] === false ? "r" : "").join(",");
+  store("hch-daily-" + d, { score:final, correct:S.correct, total:S.deck.length, sq });
+  const st = store("hch-daily-streak") || { last:null, count:0 };
+  st.count = st.last === dayBefore(d) ? st.count + 1 : 1;
+  st.last = d;
+  store("hch-daily-streak", st);
+  return true;
+}
+function shareText(d, rec){
+  const sq = rec.sq.split(",").map(c => c === "g" ? "🟩" : c === "r" ? "🟥" : "⬜").join("");
+  return `Hamilton Circular Hub · Daily Sort #${dailyNumber(d)}\n${rec.correct}/${rec.total} ${sq}\nScore ${rec.score}`;
+}
+function copyText(text){
+  if(navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+  return new Promise((ok, fail) => {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy") ? ok() : fail(); }catch(e){ fail(e); }
+    ta.remove();
+  });
+}
+function renderDailyShare(first){
+  const d = S.date, rec = dailyRecord(d), streak = dailyStreak();
+  $("dailyShare").innerHTML = `
+    <h2>Daily Sort #${dailyNumber(d)}</h2>
+    <p>${first ? "Your result for today:" : "Practice round. Your first try today is the one that counts:"}
+      <b>${rec.correct}/${rec.total}</b>${squaresHtml(rec.sq)}</p>
+    ${streak ? `<p>${streak} day streak. Come back tomorrow to keep it going.</p>` : ""}
+    <div class="row">
+      <button class="secondary" id="copyBtn">Copy result to share</button>
+      <span class="copied" id="copied" aria-live="polite"></span>
+    </div>`;
+  $("copyBtn").addEventListener("click", () => {
+    copyText(shareText(d, rec))
+      .then(() => { $("copied").textContent = "Copied. Paste it in a message or post."; })
+      .catch(() => { $("copied").textContent = "Couldn't copy. Try again."; });
+  });
+  $("dailyShare").classList.remove("hidden");
+}
+let S = null; // game state
+
+function store(key, val){
+  try{
+    if(val === undefined) return JSON.parse(localStorage.getItem(key));
+    localStorage.setItem(key, JSON.stringify(val));
+  }catch(e){ return null; }
+}
+const bestKey = () => `hch-sort-best-${settings.level}-${settings.count}`;
+
+/* ---------- Menu ---------- */
+function renderChoices(){
+  $("levelChoices").innerHTML = Object.entries(LEVELS).map(([k,v]) =>
+    `<button class="choice" data-level="${k}" aria-pressed="${settings.level===k}">${v.label}<small>${v.desc}</small></button>`).join("");
+  $("countChoices").innerHTML = COUNTS.map(c =>
+    `<button class="choice" data-count="${c}" aria-pressed="${settings.count===c}">${c} items<small>${c*LEVELS[settings.level].secPerItem} s total</small></button>`).join("");
+  const best = store(bestKey());
+  $("bestText").textContent = best ? `Best for ${LEVELS[settings.level].label}, ${settings.count} items: ${best}` : "";
+  renderDaily();
+}
+$("dailyCard").addEventListener("click", e => {
+  if(!e.target.closest("#dailyBtn")) return;
+  settings.mode = "daily"; startGame();
+});
+$("levelChoices").addEventListener("click", e => {
+  const b = e.target.closest("[data-level]"); if(!b) return;
+  settings.level = b.dataset.level; renderChoices();
+});
+$("countChoices").addEventListener("click", e => {
+  const b = e.target.closest("[data-count]"); if(!b) return;
+  settings.count = +b.dataset.count; renderChoices();
+});
+
+/* ---------- Bins ---------- */
+$("bins").innerHTML = BINS.map((b,i) => `
+  <button class="bin" data-bin="${b.id}" style="--c:${b.color}" aria-label="${b.name} bin, key ${i+1}">
+    <div class="lid"></div>
+    <div class="body">
+      <div class="ico">${icon(b.icon)}</div>
+      <div class="bname">${b.name}</div>
+      <div class="bsub">${b.sub}</div>
+      <div class="key">Key ${i+1}</div>
+    </div>
+  </button>`).join("");
+const binEls = [...document.querySelectorAll(".bin")];
+binEls.forEach(el => el.addEventListener("click", () => sortInto(el.dataset.bin)));
+const binName = id => BINS.find(b => b.id === id).name;
+
+/* ---------- Game flow ---------- */
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+function buildDeck(){
+  const lvl = LEVELS[settings.level];
+  const pool = ITEMS.filter(it => lvl.tiers.includes(it.tier));
+  const deck = [];
+  while(deck.length < settings.count) deck.push(...shuffle([...pool]));
+  return deck.slice(0, settings.count);
+}
+
+function show(id){ ["menu","game","over"].forEach(s => $(s).classList.toggle("hidden", s!==id)); }
+
+function startGame(){
+  const daily = settings.mode === "daily";
+  const lvl = daily ? DAILY : LEVELS[settings.level];
+  const deck = daily ? dailyDeck(today()) : buildDeck();
+  S = {
+    deck, idx:0, score:0, correct:0, wrong:0, streak:0, bestStreak:0, mult:1,
+    total: deck.length * lvl.secPerItem, timeLeft: deck.length * lvl.secPerItem,
+    last: performance.now(), playing:true, mistakes:[], penalty: lvl.penalty,
+    daily, date: today(), results: [],
+  };
+  show("game");
+  showItem(); updateHud();
+  requestAnimationFrame(tick);
+}
+
+function tick(now){
+  if(!S || !S.playing) return;
+  S.timeLeft = Math.max(0, S.timeLeft - (now - S.last)/1000);
+  S.last = now;
+  $("time").textContent = Math.ceil(S.timeLeft);
+  $("timefill").style.transform = `scaleX(${S.timeLeft / S.total})`;
+  $("timebar").classList.toggle("low", S.timeLeft < S.total * 0.2);
+  if(S.timeLeft <= 0) return endGame(false);
+  requestAnimationFrame(tick);
+}
+
+function showItem(){
+  const it = S.deck[S.idx];
+  $("cardEmoji").innerHTML = icon(it.e);
+  $("cardName").textContent = it.n;
+  $("card").setAttribute("aria-label", `Current item: ${it.n}`);
+}
+
+function updateHud(){
+  $("score").textContent = S.score;
+  $("mult").textContent = "x" + S.mult;
+  $("multBox").classList.toggle("hot", S.mult > 1);
+  $("left").textContent = S.deck.length - S.idx;
+  const prog = S.mult >= MAX_MULT ? STREAK_STEP : S.streak % STREAK_STEP;
+  $("streak").innerHTML = (S.mult >= MAX_MULT ? "Max multiplier " : "Next multiplier ") +
+    Array.from({length:STREAK_STEP}, (_,i) => `<i class="${i<prog?'on':''}"></i>`).join("");
+}
+
+function toast(text, good){
+  const t = $("toast");
+  t.textContent = text;
+  t.className = "toast " + (good ? "good" : "bad");
+  void t.offsetWidth;
+  t.classList.add("show");
+}
+
+function flash(binId, good){
+  const el = binEls.find(b => b.dataset.bin === binId);
+  el.classList.remove("right","wrong"); void el.offsetWidth;
+  el.classList.add(good ? "right" : "wrong");
+  setTimeout(() => el.classList.remove("right","wrong"), 400);
+}
+
+function sortInto(binId){
+  if(!S || !S.playing) return;
+  const it = S.deck[S.idx];
+  if(it.b === binId){
+    S.correct++; S.streak++;
+    S.bestStreak = Math.max(S.bestStreak, S.streak);
+    S.mult = Math.min(MAX_MULT, 1 + Math.floor(S.streak / STREAK_STEP));
+    const pts = BASE_POINTS * S.mult;
+    S.score += pts;
+    toast(`+${pts}` + (S.mult > 1 ? ` (x${S.mult})` : ""), true);
+  } else {
+    S.wrong++; S.streak = 0; S.mult = 1;
+    S.score = Math.max(0, S.score - S.penalty);
+    S.mistakes.push({ it, chose: binId });
+    toast(`${it.n} goes in ${binName(it.b)}`, false);
+  }
+  flash(binId, it.b === binId);
+  S.results[S.idx] = it.b === binId;
+  S.idx++;
+  updateHud();
+  if(S.idx >= S.deck.length) return endGame(true);
+  showItem();
+}
+
+function endGame(finished){
+  S.playing = false;
+  let timeBonus = 0;
+  if(finished) timeBonus = Math.floor(S.timeLeft) * TIME_BONUS_PER_SEC;
+  const final = S.score + timeBonus;
+
+  $("overTitle").textContent = finished ? "All sorted" : "Time's up";
+  $("finalScore").textContent = final;
+
+  if(S.daily){
+    $("newBest").textContent = "";
+    renderDailyShare(saveDaily(final));
+  } else {
+    $("dailyShare").classList.add("hidden");
+    const prev = store(bestKey()) || 0;
+    $("newBest").textContent = final > prev ? "New best score for this setting" : `Best for this setting: ${prev}`;
+    if(final > prev) store(bestKey(), final);
+  }
+
+  const attempted = S.correct + S.wrong;
+  const acc = attempted ? Math.round(S.correct / attempted * 100) : 0;
+  const stats = [
+    ["Correct", S.correct], ["Wrong", S.wrong], ["Unsorted", S.deck.length - S.idx],
+    ["Accuracy", acc + "%"], ["Best streak", S.bestStreak], ["Time bonus", timeBonus],
+  ];
+  $("summary").innerHTML = stats.map(([k,v]) => `<div class="stat"><span>${k}</span><b>${v}</b></div>`).join("");
+
+  if(S.mistakes.length){
+    const seen = new Set();
+    const rows = S.mistakes.filter(m => !seen.has(m.it.n) && seen.add(m.it.n)).map(m => `
+      <li>${icon(m.it.e)} <b>${m.it.n}</b>: you chose ${binName(m.chose)}, it goes in <b>${binName(m.it.b)}</b>
+      ${m.it.t ? `<div class="tip">${m.it.t}</div>` : ""}</li>`).join("");
+    $("mistakes").innerHTML = `<h2>Worth remembering</h2><ul>${rows}</ul>`;
+    $("mistakes").classList.remove("hidden");
+  } else {
+    $("mistakes").classList.add("hidden");
+  }
+  show("over");
+  $("againBtn").focus();
+}
+
+/* ---------- Drag and drop (mouse, pen and touch) ---------- */
+const card = $("card");
+let drag = null;
+function binAt(x, y){
+  return binEls.find(el => { const r = el.getBoundingClientRect(); return x>=r.left && x<=r.right && y>=r.top && y<=r.bottom; });
+}
+card.addEventListener("pointerdown", e => {
+  if(!S || !S.playing) return;
+  drag = { x:e.clientX, y:e.clientY, id:e.pointerId };
+  card.setPointerCapture(e.pointerId);
+  card.classList.remove("return");
+  card.classList.add("dragging");
+});
+card.addEventListener("pointermove", e => {
+  if(!drag) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  card.style.transform = `translate(${dx}px,${dy}px) rotate(${dx/25}deg) scale(.9)`;
+  const over = binAt(e.clientX, e.clientY);
+  binEls.forEach(b => b.classList.toggle("over", b === over));
+});
+function endDrag(e){
+  if(!drag) return;
+  const target = e.type === "pointerup" ? binAt(e.clientX, e.clientY) : null;
+  drag = null;
+  binEls.forEach(b => b.classList.remove("over"));
+  card.classList.remove("dragging");
+  card.classList.add("return");
+  card.style.transform = "";
+  if(target) sortInto(target.dataset.bin);
+}
+card.addEventListener("pointerup", endDrag);
+card.addEventListener("pointercancel", endDrag);
+
+/* ---------- Keyboard ---------- */
+document.addEventListener("keydown", e => {
+  if(!S || !S.playing) return;
+  const n = parseInt(e.key, 10);
+  if(n >= 1 && n <= BINS.length) sortInto(BINS[n-1].id);
+});
+
+/* ---------- Buttons ---------- */
+$("startBtn").addEventListener("click", () => { settings.mode = "free"; startGame(); });
+$("againBtn").addEventListener("click", startGame);
+$("menuBtn").addEventListener("click", () => { renderChoices(); show("menu"); });
+
+renderChoices();
+
+// Tell the hub page how tall the game is so its iframe fits without a scrollbar
+function postHeight(){
+  // Exact height rounded up (offsetHeight rounds, which could leave the frame a fraction short and show a scrollbar)
+  try{ parent.postMessage({ type:"hch-sorting-game-height", height: Math.ceil(document.querySelector(".app").getBoundingClientRect().height) }, "*"); }catch(e){}
+}
+if(window.parent !== window){
+  new ResizeObserver(postHeight).observe(document.querySelector(".app"));
+  window.addEventListener("load", postHeight);
+}
+</script>
+</body>
+</html>
